@@ -1,0 +1,438 @@
+{
+  "title": "Hệ thống khám bệnh, chữa bệnh Việt Nam năm 2026",
+  "source_document": "Bài phát biểu tham luận: Nâng cao chất lượng, hiệu quả hoạt động của hệ thống khám bệnh, chữa bệnh - TS.BS Hà Anh Đức, Cục trưởng Cục Quản lý Khám, chữa bệnh",
+  "data": [
+    {
+      "id": "SYS-001",
+      "ten_chi_so": "Tổng số cơ sở khám bệnh, chữa bệnh",
+      "gia_tri": 50000.0,
+      "don_vi": "cơ sở",
+      "mo_ta": "Khoảng 50.000 cơ sở khám bệnh, chữa bệnh trên cả nước.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 45-50",
+      "loai_bieu_do": "KPI lớn",
+      "noi_dung_tuong_tac": "Hiển thị con số lớn; nhấn mạnh đây là số cơ sở, không phải số bệnh viện.",
+      "ghi_chu_gioi_han": "Giá trị xấp xỉ; không có phân loại chi tiết theo tuyến/địa phương trong tài liệu.",
+      "loai_gia_tri": "approx"
+    },
+    {
+      "id": "SYS-002",
+      "ten_chi_so": "Tổng số bệnh viện",
+      "gia_tri": 1600.0,
+      "don_vi": "bệnh viện",
+      "mo_ta": "Trong khoảng 50.000 cơ sở, có khoảng 1.600 bệnh viện.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 45-46",
+      "loai_bieu_do": "KPI lớn",
+      "noi_dung_tuong_tac": "Mở lớp dữ liệu cơ cấu bệnh viện công lập và tư nhân.",
+      "ghi_chu_gioi_han": "Giá trị xấp xỉ.",
+      "loai_gia_tri": "approx"
+    },
+    {
+      "id": "SYS-003",
+      "ten_chi_so": "Bệnh viện công lập",
+      "gia_tri": 1200.0,
+      "don_vi": "bệnh viện",
+      "mo_ta": "Số bệnh viện công lập trong tổng số khoảng 1.600 bệnh viện.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 45-46",
+      "loai_bieu_do": "Biểu đồ tròn / thanh chồng",
+      "noi_dung_tuong_tac": "Chọn nhóm công lập để xem số lượng và tỷ trọng ước tính.",
+      "ghi_chu_gioi_han": "Giá trị xấp xỉ; tỷ trọng 75% là phép tính từ số liệu xấp xỉ, không phải tỷ lệ công bố độc lập.",
+      "loai_gia_tri": "approx"
+    },
+    {
+      "id": "SYS-004",
+      "ten_chi_so": "Bệnh viện tư nhân",
+      "gia_tri": 400.0,
+      "don_vi": "bệnh viện",
+      "mo_ta": "Số bệnh viện tư nhân trong tổng số khoảng 1.600 bệnh viện.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 45-46",
+      "loai_bieu_do": "Biểu đồ tròn / thanh chồng",
+      "noi_dung_tuong_tac": "Chọn nhóm tư nhân để xem số lượng và tỷ trọng ước tính.",
+      "ghi_chu_gioi_han": "Giá trị xấp xỉ; tỷ trọng 25% là phép tính từ số liệu xấp xỉ, không phải tỷ lệ công bố độc lập.",
+      "loai_gia_tri": "approx"
+    },
+    {
+      "id": "SYS-005",
+      "ten_chi_so": "Lượt khám, chữa bệnh bảo hiểm y tế",
+      "gia_tri": 200000000.0,
+      "don_vi": "lượt",
+      "mo_ta": "Toàn hệ thống đáp ứng khoảng 200 triệu lượt khám bệnh, chữa bệnh bảo hiểm y tế.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 47-50",
+      "loai_bieu_do": "KPI lớn",
+      "noi_dung_tuong_tac": "Chú giải: đây là lượt dịch vụ, không đồng nghĩa 200 triệu người khác nhau.",
+      "ghi_chu_gioi_han": "Giá trị xấp xỉ; không có số liệu năm trước để so sánh.",
+      "loai_gia_tri": "approx"
+    },
+    {
+      "id": "SYS-006",
+      "ten_chi_so": "Lượt điều trị nội trú",
+      "gia_tri": 20000000.0,
+      "don_vi": "lượt trở lên",
+      "mo_ta": "Toàn hệ thống đáp ứng trên 20 triệu lượt điều trị nội trú.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 47-50",
+      "loai_bieu_do": "KPI lớn",
+      "noi_dung_tuong_tac": "Đặt cạnh lượt khám chữa bệnh BHYT để thể hiện quy mô hoạt động.",
+      "ghi_chu_gioi_han": "Giá trị tối thiểu được nêu là trên 20 triệu; không chuyển thành con số chính xác.",
+      "loai_gia_tri": "gt"
+    },
+    {
+      "id": "ACC-001",
+      "ten_chi_so": "Người được khám sức khỏe định kỳ, sàng lọc",
+      "gia_tri": 89300000.0,
+      "don_vi": "người",
+      "mo_ta": "Khoảng 89,3 triệu người dân được khám sức khỏe định kỳ, sàng lọc.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 59-63",
+      "loai_bieu_do": "KPI lớn",
+      "noi_dung_tuong_tac": "Nhấn mạnh quy mô triển khai khám sức khỏe, sàng lọc trên diện rộng.",
+      "ghi_chu_gioi_han": "Không có phân tổ tuổi, địa phương, loại hình khám hoặc số người được phát hiện bệnh.",
+      "loai_gia_tri": "approx"
+    },
+    {
+      "id": "ACC-002",
+      "ten_chi_so": "Tỷ lệ dân số được khám sức khỏe định kỳ, sàng lọc",
+      "gia_tri": 87.0,
+      "don_vi": "%",
+      "mo_ta": "Tỷ lệ được báo cáo là khoảng 87% dân số.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 59-63",
+      "loai_bieu_do": "Progress bar / gauge",
+      "noi_dung_tuong_tac": "Hiển thị 87% trên thang 100%; ghi rõ số liệu khoảng.",
+      "ghi_chu_gioi_han": "Không tự tính ngược quy mô dân số; tài liệu không nêu mẫu số cụ thể.",
+      "loai_gia_tri": "approx"
+    },
+    {
+      "id": "TECH-001",
+      "ten_chi_so": "Bệnh viện, viện trực thuộc Bộ tham gia chỉ đạo chuyên môn",
+      "gia_tri": 40.0,
+      "don_vi": "đơn vị",
+      "mo_ta": "40 bệnh viện, viện trực thuộc Bộ tham gia chỉ đạo chuyên môn.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 51-58",
+      "loai_bieu_do": "KPI / sơ đồ mạng lưới",
+      "noi_dung_tuong_tac": "Tương tác: chọn nhóm đơn vị đầu ngành để xem vai trò đào tạo và chuyển giao.",
+      "ghi_chu_gioi_han": "Không có danh sách tên đơn vị trong tham luận.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "TECH-002",
+      "ten_chi_so": "Nội dung đào tạo được triển khai",
+      "gia_tri": 158.0,
+      "don_vi": "nội dung",
+      "mo_ta": "Các bệnh viện, viện tham gia triển khai 158 nội dung đào tạo.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 51-58",
+      "loai_bieu_do": "KPI / thanh",
+      "noi_dung_tuong_tac": "Hiển thị như một chỉ số hoạt động đào tạo.",
+      "ghi_chu_gioi_han": "Không có phân loại nội dung, số học viên hoặc kết quả sau đào tạo.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "TECH-003",
+      "ten_chi_so": "Gói kỹ thuật được chuyển giao",
+      "gia_tri": 160.0,
+      "don_vi": "gói kỹ thuật",
+      "mo_ta": "Các bệnh viện, viện tham gia chuyển giao 160 gói kỹ thuật.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 51-58",
+      "loai_bieu_do": "KPI / sơ đồ luồng",
+      "noi_dung_tuong_tac": "Tương tác: mở nội dung về chuyển giao từ bệnh viện đầu ngành đến tuyến dưới.",
+      "ghi_chu_gioi_han": "Không có danh mục kỹ thuật, cơ sở nhận chuyển giao, tỷ lệ duy trì hay số kỹ thuật thực hiện độc lập.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "DIG-001",
+      "ten_chi_so": "Cơ sở triển khai hồ sơ bệnh án điện tử",
+      "gia_tri": 1284.0,
+      "don_vi": "cơ sở",
+      "mo_ta": "Có 1.284 cơ sở triển khai hồ sơ bệnh án điện tử.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 64-70",
+      "loai_bieu_do": "KPI / thanh ngang",
+      "noi_dung_tuong_tac": "Hiển thị số cơ sở đã triển khai; có thể mở chú giải về chuyển đổi số.",
+      "ghi_chu_gioi_han": "Không có tổng số cơ sở thuộc diện triển khai hoặc tỷ lệ hoàn thành; không chia cho 1.600 bệnh viện để tính tỷ lệ.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "DIG-002",
+      "ten_chi_so": "Cơ sở khám bệnh, chữa bệnh có dữ liệu được cập nhật trên hệ thống quản lý",
+      "gia_tri": 32061.0,
+      "don_vi": "cơ sở",
+      "mo_ta": "Dữ liệu của 32.061 cơ sở khám bệnh, chữa bệnh được cập nhật trên hệ thống thông tin quản lý.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 66-70",
+      "loai_bieu_do": "KPI / thanh ngang",
+      "noi_dung_tuong_tac": "Tương tác: giải thích đây là dữ liệu được cập nhật trên hệ thống quản lý.",
+      "ghi_chu_gioi_han": "Không đồng nhất chỉ số này với số cơ sở triển khai bệnh án điện tử.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "DIG-003",
+      "ten_chi_so": "Người hành nghề được cập nhật dữ liệu",
+      "gia_tri": 350634.0,
+      "don_vi": "người hành nghề",
+      "mo_ta": "Dữ liệu của 350.634 người hành nghề được cập nhật trên hệ thống thông tin quản lý.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 66-70",
+      "loai_bieu_do": "KPI lớn",
+      "noi_dung_tuong_tac": "Hiển thị số người hành nghề có dữ liệu trên hệ thống.",
+      "ghi_chu_gioi_han": "Không có tỷ lệ bao phủ so với tổng số người hành nghề.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "QLT-001",
+      "ten_chi_so": "Tỷ lệ hài lòng của người bệnh",
+      "gia_tri": 80.0,
+      "don_vi": "% trở lên",
+      "mo_ta": "Tỷ lệ hài lòng của người bệnh đạt trên 80%.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 71-74",
+      "loai_bieu_do": "KPI / progress bar",
+      "noi_dung_tuong_tac": "Hiển thị “Trên 80%”; mở chú giải về cải tiến chất lượng và lấy người bệnh làm trung tâm.",
+      "ghi_chu_gioi_han": "Không có tỷ lệ chính xác, cỡ mẫu, thời điểm khảo sát, phương pháp hoặc phân nhóm.",
+      "loai_gia_tri": "gt"
+    },
+    {
+      "id": "POL-001",
+      "ten_chi_so": "Dự án luật trình Quốc hội",
+      "gia_tri": 3.0,
+      "don_vi": "dự án luật",
+      "mo_ta": "Cục tham mưu Bộ Y tế trình Quốc hội 3 dự án luật, trong đó có 1 dự án phối hợp.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 31-38",
+      "loai_bieu_do": "KPI / danh sách",
+      "noi_dung_tuong_tac": "Tương tác: mở danh sách dự án luật nếu có nguồn bổ sung.",
+      "ghi_chu_gioi_han": "Không nêu tên các dự án luật trong tham luận.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "POL-002",
+      "ten_chi_so": "Nghị định trình Chính phủ ban hành",
+      "gia_tri": 1.0,
+      "don_vi": "nghị định",
+      "mo_ta": "Cục tham mưu trình Chính phủ ban hành 1 Nghị định.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 31-38",
+      "loai_bieu_do": "KPI",
+      "noi_dung_tuong_tac": "Hiển thị kết quả hoàn thiện thể chế.",
+      "ghi_chu_gioi_han": "Không nêu tên văn bản trong tham luận.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "POL-003",
+      "ten_chi_so": "Đề án do Thủ tướng Chính phủ ban hành",
+      "gia_tri": 3.0,
+      "don_vi": "đề án",
+      "mo_ta": "Tham mưu trình Thủ tướng Chính phủ ban hành 3 Đề án.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 31-38",
+      "loai_bieu_do": "KPI",
+      "noi_dung_tuong_tac": "Hiển thị riêng với đề án do Bộ Y tế ban hành.",
+      "ghi_chu_gioi_han": "Không nêu tên đề án trong tham luận.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "POL-004",
+      "ten_chi_so": "Thông tư Bộ Y tế ban hành theo thẩm quyền",
+      "gia_tri": 15.0,
+      "don_vi": "thông tư",
+      "mo_ta": "Bộ Y tế ban hành 15 Thông tư theo thẩm quyền.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 31-38",
+      "loai_bieu_do": "KPI",
+      "noi_dung_tuong_tac": "Tương tác: mở nhóm kết quả hoàn thiện thể chế.",
+      "ghi_chu_gioi_han": "Không nêu tên thông tư trong tham luận.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "POL-005",
+      "ten_chi_so": "Đề án Bộ Y tế ban hành",
+      "gia_tri": 3.0,
+      "don_vi": "đề án",
+      "mo_ta": "Bộ Y tế ban hành 3 Đề án theo thẩm quyền.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 31-38",
+      "loai_bieu_do": "KPI",
+      "noi_dung_tuong_tac": "Phân biệt với 3 đề án do Thủ tướng Chính phủ ban hành.",
+      "ghi_chu_gioi_han": "Không nêu tên đề án trong tham luận.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "POL-006",
+      "ten_chi_so": "Đề án phát triển du lịch y tế đang trình",
+      "gia_tri": NaN,
+      "don_vi": "đề án",
+      "mo_ta": "Đề án phát triển du lịch y tế đang được trình Thủ tướng Chính phủ.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 31-38",
+      "loai_bieu_do": "Trạng thái / timeline",
+      "noi_dung_tuong_tac": "Hiển thị trạng thái “đang trình”, không cộng vào số đề án đã ban hành.",
+      "ghi_chu_gioi_han": "Không phải kết quả đã ban hành tại thời điểm tham luận.",
+      "loai_gia_tri": "status"
+    },
+    {
+      "id": "GAP-001",
+      "ten_chi_so": "Chênh lệch năng lực chuyên môn giữa các vùng, miền",
+      "gia_tri": NaN,
+      "don_vi": "vấn đề định tính",
+      "mo_ta": "Tham luận nêu năng lực chuyên môn giữa các vùng, miền còn chênh lệch.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 75-84",
+      "loai_bieu_do": "Thẻ vấn đề / bản đồ nếu có dữ liệu vùng",
+      "noi_dung_tuong_tac": "Chọn vấn đề để xem định hướng giải quyết về tổ chức hệ thống và chuyển giao kỹ thuật.",
+      "ghi_chu_gioi_han": "Không có số đo mức chênh lệch hoặc dữ liệu theo địa phương.",
+      "loai_gia_tri": "qualitative"
+    },
+    {
+      "id": "GAP-002",
+      "ten_chi_so": "Y tế cơ sở chưa phát huy đầy đủ vai trò",
+      "gia_tri": NaN,
+      "don_vi": "vấn đề định tính",
+      "mo_ta": "Tham luận nêu y tế cơ sở chưa phát huy đầy đủ vai trò.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 75-84",
+      "loai_bieu_do": "Thẻ vấn đề",
+      "noi_dung_tuong_tac": "Mở nhiệm vụ 2027 về lấy y tế cơ sở làm nền tảng, y học gia đình, khám tại nhà và từ xa.",
+      "ghi_chu_gioi_han": "Không có chỉ số định lượng về năng lực y tế cơ sở.",
+      "loai_gia_tri": "qualitative"
+    },
+    {
+      "id": "GAP-003",
+      "ten_chi_so": "Quá tải cục bộ tại bệnh viện chuyên sâu",
+      "gia_tri": NaN,
+      "don_vi": "vấn đề định tính",
+      "mo_ta": "Tham luận nêu tình trạng quá tải cục bộ tại một số bệnh viện chuyên sâu.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 75-84",
+      "loai_bieu_do": "Thẻ vấn đề",
+      "noi_dung_tuong_tac": "Mở các giải pháp tổ chức hệ thống và tăng năng lực tuyến dưới.",
+      "ghi_chu_gioi_han": "Không nêu tên bệnh viện, số lượt quá tải hoặc tỷ lệ sử dụng giường.",
+      "loai_gia_tri": "qualitative"
+    },
+    {
+      "id": "GAP-004",
+      "ten_chi_so": "Khó khăn về nhân lực y tế",
+      "gia_tri": NaN,
+      "don_vi": "vấn đề định tính",
+      "mo_ta": "Nhân lực là một trong các khó khăn cần tiếp tục giải quyết.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 75-84",
+      "loai_bieu_do": "Thẻ vấn đề",
+      "noi_dung_tuong_tac": "Mở nhóm nhiệm vụ hoàn thiện cơ chế, tổ chức hệ thống và nâng cao năng lực.",
+      "ghi_chu_gioi_han": "Không có số liệu thiếu hụt nhân lực.",
+      "loai_gia_tri": "qualitative"
+    },
+    {
+      "id": "GAP-005",
+      "ten_chi_so": "Khó khăn về thuốc, thiết bị, tài chính, mua sắm, đấu thầu và thanh toán BHYT",
+      "gia_tri": NaN,
+      "don_vi": "nhóm vấn đề",
+      "mo_ta": "Tham luận liệt kê các khó khăn về thuốc, thiết bị y tế, cơ chế tài chính, mua sắm, đấu thầu và thanh toán BHYT.",
+      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 75-84",
+      "loai_bieu_do": "Thẻ vấn đề / nhóm chủ đề",
+      "noi_dung_tuong_tac": "Chọn từng nhóm để liên kết với nhiệm vụ tháo gỡ điểm nghẽn và bảo đảm quyền lợi người bệnh.",
+      "ghi_chu_gioi_han": "Không có số liệu định lượng về quy mô từng khó khăn.",
+      "loai_gia_tri": "qualitative"
+    }
+  ],
+  "interactive_sections": [
+    {
+      "thu_tu": "01",
+      "phan": "Quy mô hệ thống",
+      "noi_dung_du_lieu": "50.000 cơ sở; khoảng 1.600 bệnh viện; 200 triệu lượt khám chữa bệnh BHYT; trên 20 triệu lượt nội trú.",
+      "goi_y_trinh_bay": "KPI, cơ cấu công/tư, chú giải lượt ≠ người."
+    },
+    {
+      "thu_tu": "02",
+      "phan": "Tiếp cận chăm sóc sức khỏe",
+      "noi_dung_du_lieu": "89,3 triệu người được khám sức khỏe, sàng lọc; khoảng 87% dân số.",
+      "goi_y_trinh_bay": "KPI lớn, progress bar 87%; nêu khoảng trống theo dõi sau sàng lọc."
+    },
+    {
+      "thu_tu": "03",
+      "phan": "Năng lực chuyên môn",
+      "noi_dung_du_lieu": "40 bệnh viện/viện; 158 nội dung đào tạo; 160 gói kỹ thuật chuyển giao.",
+      "goi_y_trinh_bay": "Ba KPI và sơ đồ chuyển giao; không suy diễn hiệu quả duy trì."
+    },
+    {
+      "thu_tu": "04",
+      "phan": "Chuyển đổi số và chất lượng",
+      "noi_dung_du_lieu": "1.284 cơ sở triển khai bệnh án điện tử; 32.061 cơ sở có dữ liệu; 350.634 người hành nghề; hài lòng trên 80%.",
+      "goi_y_trinh_bay": "Thẻ KPI riêng; không so sánh các chỉ số khác đơn vị hoặc tự tính tỷ lệ."
+    },
+    {
+      "thu_tu": "05",
+      "phan": "Điểm nghẽn và nhiệm vụ 2027",
+      "noi_dung_du_lieu": "5 nhóm điểm nghẽn định tính và 6 nhiệm vụ trọng tâm.",
+      "goi_y_trinh_bay": "Tương tác chọn vấn đề để xem nhiệm vụ giải quyết tương ứng."
+    }
+  ],
+  "tasks_2027": [
+    {
+      "id": "2027-01",
+      "nhiem_vu_2027": "Hoàn thiện thể chế, chính sách, tháo gỡ điểm nghẽn",
+      "mo_ta": "Rà soát quy định về khám chữa bệnh, BHYT, tài chính, mua sắm, đấu thầu; phân cấp, phân quyền gắn trách nhiệm.",
+      "nguon": "Trang 3, dòng 93-100"
+    },
+    {
+      "id": "2027-02",
+      "nhiem_vu_2027": "Nâng cao chất lượng thực chất và an toàn người bệnh",
+      "mo_ta": "Triển khai tiêu chuẩn chất lượng nâng cao; chuẩn hóa quy trình; kiểm soát nhiễm khuẩn; phòng ngừa và giảm sự cố y khoa.",
+      "nguon": "Trang 3, dòng 101-107"
+    },
+    {
+      "id": "2027-03",
+      "nhiem_vu_2027": "Tổ chức hệ thống đồng bộ, lấy y tế cơ sở làm nền tảng",
+      "mo_ta": "Phát triển y học gia đình, khám tại nhà, khám từ xa; quản lý sức khỏe sau sàng lọc; cấp cứu ngoại viện; phát triển du lịch y tế sau khi đề án được phê duyệt.",
+      "nguon": "Trang 3, dòng 108-120"
+    },
+    {
+      "id": "2027-04",
+      "nhiem_vu_2027": "Chuẩn hóa chuyên môn và liên thông kết quả",
+      "mo_ta": "Cập nhật hướng dẫn chuyên môn; sử dụng kháng sinh hợp lý; liên thông xét nghiệm và chẩn đoán hình ảnh; hạn chế chỉ định trùng lặp.",
+      "nguon": "Trang 3, dòng 121-127"
+    },
+    {
+      "id": "2027-05",
+      "nhiem_vu_2027": "Chuyển đổi số toàn diện, quản trị bằng dữ liệu",
+      "mo_ta": "Hoàn thiện bệnh án điện tử, Sổ sức khỏe điện tử; chuẩn hóa, kết nối dữ liệu; thanh toán không dùng tiền mặt; bảo vệ dữ liệu cá nhân.",
+      "nguon": "Trang 4, dòng 133-138"
+    },
+    {
+      "id": "2027-06",
+      "nhiem_vu_2027": "Tăng cường kiểm tra, giám sát và bảo đảm quyền lợi người bệnh",
+      "mo_ta": "Tháo gỡ vướng mắc BHYT; bảo đảm quyền lợi người bệnh, sử dụng quỹ hiệu quả và điều kiện hoạt động của cơ sở y tế.",
+      "nguon": "Trang 4, dòng 139-148"
+    }
+  ],
+  "data_quality_notes": [
+    {
+      "hang_muc": "Phạm vi nguồn",
+      "quy_tac_su_dung": "Chỉ sử dụng số liệu trong tham luận “Nâng cao chất lượng, hiệu quả hoạt động của hệ thống khám bệnh, chữa bệnh” của TS.BS Hà Anh Đức, Cục trưởng Cục Quản lý Khám, chữa bệnh."
+    },
+    {
+      "hang_muc": "Mốc thời gian",
+      "quy_tac_su_dung": "Tham luận tổng kết kết quả năm 2026 và nêu nhiệm vụ năm 2027; một số chỉ số không ghi ngày chốt cụ thể."
+    },
+    {
+      "hang_muc": "Số liệu xấp xỉ",
+      "quy_tac_su_dung": "Các số có từ “khoảng”, “trên”, “đạt trên” phải giữ nguyên cách diễn đạt; không trình bày như số chính xác."
+    },
+    {
+      "hang_muc": "Lượt và người",
+      "quy_tac_su_dung": "200 triệu là lượt khám chữa bệnh BHYT, không phải 200 triệu người duy nhất."
+    },
+    {
+      "hang_muc": "Bệnh án điện tử",
+      "quy_tac_su_dung": "Không tính 1.284/1.600 để công bố tỷ lệ bệnh viện triển khai vì mẫu số/phạm vi thống kê chưa được xác nhận đồng nhất."
+    },
+    {
+      "hang_muc": "Cơ sở có dữ liệu",
+      "quy_tac_su_dung": "32.061 cơ sở có dữ liệu trên hệ thống quản lý không đồng nghĩa 32.061 cơ sở triển khai bệnh án điện tử."
+    },
+    {
+      "hang_muc": "Hài lòng",
+      "quy_tac_su_dung": "Chỉ có thông tin “trên 80%”; thiếu cỡ mẫu, cách khảo sát, kỳ khảo sát và phân tổ."
+    },
+    {
+      "hang_muc": "Khám sức khỏe",
+      "quy_tac_su_dung": "89,3 triệu người và khoảng 87% dân số; không có dữ liệu phát hiện bệnh, chuyển tuyến, quản lý sau sàng lọc."
+    },
+    {
+      "hang_muc": "Kỹ thuật chuyển giao",
+      "quy_tac_su_dung": "Có 160 gói kỹ thuật được chuyển giao; không có dữ liệu về số nơi duy trì độc lập hoặc kết quả điều trị."
+    },
+    {
+      "hang_muc": "So sánh theo thời gian",
+      "quy_tac_su_dung": "Không có chuỗi dữ liệu 2025-2026 trong tham luận; không tự tạo mức tăng/giảm."
+    },
+    {
+      "hang_muc": "Cơ cấu công/tư",
+      "quy_tac_su_dung": "1.200 công lập và 400 tư nhân trên tổng khoảng 1.600 bệnh viện; tỷ trọng 75%/25% chỉ là phép tính xấp xỉ từ các số xấp xỉ."
+    },
+    {
+      "hang_muc": "Đề án du lịch y tế",
+      "quy_tac_su_dung": "Đề án đang trình Thủ tướng, không cộng vào số đề án đã ban hành."
+    }
+  ]
+}

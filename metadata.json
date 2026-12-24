@@ -1,0 +1,6 @@
+{
+  "name": "Hệ thống khám bệnh, chữa bệnh Việt Nam 2026",
+  "description": "Tạp chí dữ liệu tương tác: Từ mở rộng quy mô đến nâng cao chất lượng phục vụ — tổng hợp và kiểm chứng trực tiếp từ tham luận của TS.BS Hà Anh Đức, Cục trưởng Cục Quản lý Khám, chữa bệnh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

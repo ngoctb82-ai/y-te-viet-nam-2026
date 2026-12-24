@@ -1,0 +1,184 @@
+import {
+  BookOpenCheck,
+  Database,
+  FileHeart,
+  FileText,
+  Landmark,
+  Laptop,
+  Scale,
+  ScrollText,
+  Smile,
+  UserCheck,
+} from 'lucide-react';
+import {
+  DataRecord,
+  computeInstitutionalSummary,
+  findRecord,
+  formatRecordDisplayValue,
+} from '../utils/dataset';
+
+interface SectionDigitalQualityProps {
+  records: DataRecord[];
+}
+
+const DIGITAL_ICONS: Record<string, typeof FileHeart> = {
+  'DIG-001': FileHeart,
+  'DIG-002': Database,
+  'DIG-003': UserCheck,
+};
+
+const POLICY_ICONS = [Scale, Landmark, FileText, BookOpenCheck, ScrollText];
+
+export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
+  const dig001 = findRecord(records, 'DIG-001');
+  const dig002 = findRecord(records, 'DIG-002');
+  const dig003 = findRecord(records, 'DIG-003');
+  const qlt001 = findRecord(records, 'QLT-001');
+
+  const digitalList = [dig001, dig002, dig003].filter((r): r is DataRecord => Boolean(r));
+  const inst = computeInstitutionalSummary(records);
+
+  return (
+    <section
+      id="chuyen-doi-so"
+      aria-labelledby="heading-chuyen-doi-so"
+      className="py-16 md:py-24 border-b border-[#C9D9E8] bg-[#E4EEF7]/80 scroll-mt-16"
+    >
+      <div className="max-w-[1240px] mx-auto px-5 md:px-8">
+        {/* Header */}
+        <div className="max-w-3xl mb-10 md:mb-12">
+          <div className="flex items-center gap-2 text-[12px] text-[#526C85] mb-3">
+            <span className="inline-flex items-center justify-center w-6 h-6 bg-white border border-[#C9D9E8] text-[#0E5A9E] shrink-0">
+              <Laptop className="w-3.5 h-3.5" aria-hidden="true" />
+            </span>
+            <span className="font-mono text-[#0E5A9E] font-medium">04</span>
+            <span aria-hidden="true">·</span>
+            <span>Chuyển đổi số và chất lượng phục vụ</span>
+          </div>
+          <h2
+            id="heading-chuyen-doi-so"
+            className="font-serif text-[30px] sm:text-[36px] font-semibold leading-[1.18] text-[#102438]"
+          >
+            Chuyển đổi số
+          </h2>
+        </div>
+
+        {/* Three independent Digital KPI cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-10">
+          {digitalList.map((rec) => {
+            const fmt = formatRecordDisplayValue(rec);
+            const Icon = DIGITAL_ICONS[rec.id] ?? Database;
+            return (
+              <div
+                key={rec.id}
+                className="flex flex-col h-full text-left p-6 bg-white border border-[#C9D9E8]"
+              >
+                <div className="w-10 h-10 mb-4 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E]">
+                  <Icon className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
+                </div>
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="font-serif text-[34px] font-semibold text-[#102438] tabular-nums leading-none">
+                    {fmt.numberOnly}
+                  </span>
+                  <span className="text-[14px] text-[#334E68]">{fmt.unitLabel}</span>
+                </div>
+                <h3 className="mt-3 mb-4 text-[15px] font-semibold text-[#102438] leading-snug">
+                  {rec.ten_chi_so}
+                </h3>
+                <p className="mt-auto pt-3 border-t border-[#DCE7F2] text-[13px] leading-relaxed text-[#526C85]">
+                  {rec.mo_ta}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Quality & Satisfaction — Full-width balanced card (no inline body photo) */}
+        <div className="bg-white border border-[#C9D9E8] p-6 md:p-8 mb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E] shrink-0">
+                <Smile className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
+              </div>
+              <h3 className="font-serif text-[24px] font-semibold text-[#102438] leading-tight">
+                Tỷ lệ hài lòng của người bệnh
+              </h3>
+            </div>
+            <div className="mt-3 flex items-baseline gap-2.5 flex-wrap">
+              <span className="font-serif text-[44px] font-semibold text-[#0E5A9E] tabular-nums leading-none">
+                Trên 80%
+              </span>
+            </div>
+            <p className="mt-3 text-[14px] leading-relaxed text-[#334E68]">
+              {qlt001?.mo_ta}
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div
+              className="w-full h-11 bg-[#E4EEF7] flex overflow-hidden border border-[#C9D9E8]"
+              role="img"
+              aria-label="Tỷ lệ hài lòng của người bệnh đạt trên 80%"
+            >
+              <div
+                className="h-full bg-[#0E5A9E] flex items-center justify-end pr-3.5"
+                style={{ width: '80%' }}
+              >
+                <span className="font-mono text-[13px] text-white tabular-nums">
+                  Ngưỡng 80%
+                </span>
+              </div>
+              <div
+                className="h-full hatch-open-ended border-l border-dashed border-[#0E5A9E]/60"
+                style={{ width: '20%' }}
+              />
+            </div>
+            <div className="mt-2.5 flex items-center justify-between text-[11px] font-mono text-[#526C85] tabular-nums">
+              <span>0%</span>
+              <span>80%</span>
+              <span>Biên mở (&gt;80%)</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Institutional Policy Support */}
+        <div className="bg-white border border-[#C9D9E8] p-6 md:p-8">
+          <div className="pb-5 border-b border-[#DCE7F2]">
+            <p className="text-[12px] text-[#526C85] mb-1">
+              Kết quả hoàn thiện thể chế năm 2026
+            </p>
+            <h3 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#102438]">
+              Văn bản quy phạm pháp luật và đề án tham mưu
+            </h3>
+          </div>
+
+          {/* 5 issued / submitted quantitative records */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#DCE7F2]">
+            {inst.issuedRecords.map((rec, idx) => {
+              const Icon = POLICY_ICONS[idx % POLICY_ICONS.length];
+              return (
+                <div key={rec.id} className="pt-5 sm:px-4 first:sm:pl-0 last:sm:pr-0">
+                  <div className="w-8 h-8 mb-3 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E]">
+                    <Icon className="w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
+                  </div>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="font-serif text-[32px] font-semibold text-[#102438] tabular-nums leading-none">
+                      {rec.gia_tri}
+                    </span>
+                    <span className="text-[13px] text-[#334E68]">{rec.don_vi}</span>
+                  </div>
+                  <p className="mt-2 text-[13px] font-medium text-[#102438] leading-snug">
+                    {rec.ten_chi_so}
+                  </p>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-[#526C85]">
+                    {rec.mo_ta}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

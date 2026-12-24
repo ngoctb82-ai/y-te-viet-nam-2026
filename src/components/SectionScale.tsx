@@ -1,0 +1,370 @@
+import { useState } from 'react';
+import { BedDouble, Building2, FileCheck2, Hospital } from 'lucide-react';
+import {
+  DataRecord,
+  computeHospitalShare,
+  findRecord,
+  formatRecordDisplayValue,
+} from '../utils/dataset';
+
+interface SectionScaleProps {
+  records: DataRecord[];
+}
+
+type HospitalSelection = 'all' | 'public' | 'private';
+
+export function SectionScale({ records }: SectionScaleProps) {
+  const [hospitalView, setHospitalView] = useState<HospitalSelection>('all');
+
+  const sys001 = findRecord(records, 'SYS-001');
+  const sys002 = findRecord(records, 'SYS-002');
+  const sys003 = findRecord(records, 'SYS-003');
+  const sys004 = findRecord(records, 'SYS-004');
+  const sys005 = findRecord(records, 'SYS-005');
+  const sys006 = findRecord(records, 'SYS-006');
+
+  const share = computeHospitalShare(records);
+
+  const activeHospitalRecord =
+    hospitalView === 'public'
+      ? sys003
+      : hospitalView === 'private'
+        ? sys004
+        : sys002;
+
+  // SVG Donut geometry (strictly for the ~1,600 hospital composition base)
+  const radius = 68;
+  const circumference = 2 * Math.PI * radius;
+  const publicStroke = (share.publicShareApproxPct / 100) * circumference;
+  const privateStroke = (share.privateShareApproxPct / 100) * circumference;
+
+  return (
+    <section
+      id="quy-mo"
+      aria-labelledby="heading-quy-mo"
+      className="py-16 md:py-24 border-b border-[#C9D9E8] bg-[#F1F6FB] scroll-mt-16"
+    >
+      <div className="max-w-[1240px] mx-auto px-5 md:px-8">
+        {/* Chapter header */}
+        <div className="max-w-3xl mb-10 md:mb-12">
+          <div className="flex items-center gap-2 text-[12px] text-[#526C85] mb-3">
+            <span className="inline-flex items-center justify-center w-6 h-6 bg-[#E3EFFA] text-[#0E5A9E] shrink-0">
+              <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
+            </span>
+            <span className="font-mono text-[#0E5A9E] font-medium">01</span>
+            <span aria-hidden="true">·</span>
+            <span>Quy mô hệ thống</span>
+          </div>
+          <h2
+            id="heading-quy-mo"
+            className="font-serif text-[30px] sm:text-[36px] font-semibold leading-[1.18] text-[#102438]"
+          >
+            Mạng lưới rộng khắp và khối lượng phục vụ lớn
+          </h2>
+        </div>
+
+        {/* Sub-module A: Cơ sở vs Bệnh viện & Cơ cấu công lập / tư nhân */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mb-14">
+          {/* Left: Scale distinction (~50,000 facilities vs ~1,600 hospitals) */}
+          <div className="lg:col-span-5 bg-white border border-[#C9D9E8] p-6 md:p-8 flex flex-col justify-center">
+            {/* Nested architectural scale graphic */}
+            <div className="p-5 bg-[#E4EEF7]/65 border border-[#C9D9E8]">
+              <div className="flex items-center gap-2 text-[13px] font-medium text-[#334E68]">
+                <Building2 className="w-4 h-4 text-[#0E5A9E] shrink-0" aria-hidden="true" />
+                <span>Tổng số cơ sở khám, chữa bệnh</span>
+              </div>
+              <div className="mt-2 flex items-baseline gap-2 flex-wrap">
+                <span className="font-serif text-[32px] font-semibold text-[#102438] tabular-nums">
+                  {sys001 ? formatRecordDisplayValue(sys001).headline : 'Khoảng 50.000'}
+                </span>
+                <span className="text-[14px] text-[#334E68]">cơ sở</span>
+              </div>
+
+              {/* Nested box representing ~1,600 hospitals inside ~50,000 facilities */}
+              <div className="mt-4 p-4 bg-white border border-[#0E5A9E]/35">
+                <div className="flex items-center gap-2 text-[13px] font-medium text-[#0E5A9E]">
+                  <Hospital className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Trong đó có số bệnh viện</span>
+                </div>
+                <div className="mt-1.5 flex items-baseline gap-2 flex-wrap">
+                  <span className="font-serif text-[26px] font-semibold text-[#0E5A9E] tabular-nums">
+                    {sys002 ? formatRecordDisplayValue(sys002).headline : 'Khoảng 1.600'}
+                  </span>
+                  <span className="text-[14px] text-[#334E68]">bệnh viện</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Interactive Hospital Ownership Composition */}
+          <div className="lg:col-span-7 bg-white border border-[#C9D9E8] p-6 md:p-8 flex flex-col justify-center">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex items-center justify-center w-8 h-8 bg-[#E3EFFA] text-[#0E5A9E] shrink-0">
+                  <Hospital className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <h3 className="text-[18px] font-semibold text-[#102438]">
+                  Bệnh viện công lập và tư nhân
+                </h3>
+              </div>
+
+              {/* Interactive segmented filter buttons */}
+              <div
+                role="group"
+                aria-label="Chọn nhóm bệnh viện"
+                className="inline-flex items-center gap-1 p-1 bg-[#E4EEF7] self-start shrink-0"
+              >
+                {(
+                  [
+                    { key: 'all', label: 'Tất cả' },
+                    { key: 'public', label: 'Công lập' },
+                    { key: 'private', label: 'Tư nhân' },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setHospitalView(tab.key)}
+                    aria-pressed={hospitalView === tab.key}
+                    className={`px-3 py-1.5 text-[12px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      hospitalView === tab.key
+                        ? 'bg-white text-[#102438] shadow-[0_1px_2px_rgba(16,36,56,0.08)]'
+                        : 'text-[#526C85] hover:text-[#102438]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              {/* Interactive Donut SVG */}
+              <div className="md:col-span-5 flex flex-col items-center">
+                <svg
+                  viewBox="0 0 180 180"
+                  className="w-44 h-44"
+                  role="img"
+                  aria-label="Biểu đồ cơ cấu khoảng 1.600 bệnh viện gồm khoảng 1.200 công lập và khoảng 400 tư nhân"
+                >
+                  <circle
+                    cx="90"
+                    cy="90"
+                    r={radius}
+                    fill="none"
+                    stroke="#DCE7F2"
+                    strokeWidth="22"
+                  />
+                  <circle
+                    cx="90"
+                    cy="90"
+                    r={radius}
+                    fill="none"
+                    stroke="#0E5A9E"
+                    strokeWidth={hospitalView === 'public' ? 26 : 22}
+                    strokeDasharray={`${publicStroke} ${circumference}`}
+                    strokeDashoffset={0}
+                    transform="rotate(-90 90 90)"
+                    opacity={hospitalView === 'private' ? 0.28 : 1}
+                    className="cursor-pointer transition-opacity duration-200"
+                    onClick={() => setHospitalView('public')}
+                  />
+                  <circle
+                    cx="90"
+                    cy="90"
+                    r={radius}
+                    fill="none"
+                    stroke="#B66E22"
+                    strokeWidth={hospitalView === 'private' ? 26 : 22}
+                    strokeDasharray={`${privateStroke} ${circumference}`}
+                    strokeDashoffset={-publicStroke}
+                    transform="rotate(-90 90 90)"
+                    opacity={hospitalView === 'public' ? 0.28 : 1}
+                    className="cursor-pointer transition-opacity duration-200"
+                    onClick={() => setHospitalView('private')}
+                  />
+                  <text
+                    x="90"
+                    y="85"
+                    textAnchor="middle"
+                    className="fill-[#102438] font-serif text-[22px] font-semibold tabular-nums"
+                  >
+                    {hospitalView === 'public'
+                      ? '~1.200'
+                      : hospitalView === 'private'
+                        ? '~400'
+                        : '~1.600'}
+                  </text>
+                  <text
+                    x="90"
+                    y="105"
+                    textAnchor="middle"
+                    className="fill-[#526C85] font-sans text-[11px]"
+                  >
+                    {hospitalView === 'public'
+                      ? 'công lập (~75%)'
+                      : hospitalView === 'private'
+                        ? 'tư nhân (~25%)'
+                        : 'bệnh viện'}
+                  </text>
+                </svg>
+
+                {/* Stacked horizontal bar legend (non-hue-only labels) */}
+                <div className="w-full max-w-[260px] mt-4">
+                  <div className="h-3 w-full flex overflow-hidden bg-[#DCE7F2]">
+                    <div
+                      className="h-full bg-[#0E5A9E] transition-opacity duration-200"
+                      style={{
+                        width: `${share.publicShareApproxPct}%`,
+                        opacity: hospitalView === 'private' ? 0.3 : 1,
+                      }}
+                    />
+                    <div
+                      className="h-full bg-[#B66E22] transition-opacity duration-200"
+                      style={{
+                        width: `${share.privateShareApproxPct}%`,
+                        opacity: hospitalView === 'public' ? 0.3 : 1,
+                      }}
+                    />
+                  </div>
+                  <div className="mt-2.5 space-y-1.5 text-[12px]">
+                    <button
+                      type="button"
+                      onClick={() => setHospitalView('public')}
+                      className="w-full flex items-center justify-between text-left hover:text-[#0E5A9E] cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2 text-[#102438]">
+                        <span
+                          className="w-2.5 h-2.5 bg-[#0E5A9E] inline-block shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Công lập</span>
+                      </span>
+                      <span className="font-mono tabular-nums text-[#334E68]">
+                        Khoảng 1.200 (~75%)
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setHospitalView('private')}
+                      className="w-full flex items-center justify-between text-left hover:text-[#B66E22] cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2 text-[#102438]">
+                        <span
+                          className="w-2.5 h-2.5 bg-[#B66E22] inline-block shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Tư nhân</span>
+                      </span>
+                      <span className="font-mono tabular-nums text-[#334E68]">
+                        Khoảng 400 (~25%)
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Active inspector panel */}
+              <div className="md:col-span-7 border-t md:border-t-0 md:border-l border-[#DCE7F2] pt-5 md:pt-0 md:pl-6 flex flex-col justify-center">
+                {activeHospitalRecord && (
+                  <>
+                    <h4 className="text-[17px] font-semibold text-[#102438]">
+                      {activeHospitalRecord.ten_chi_so}
+                    </h4>
+                    <div className="mt-2 flex items-baseline gap-2 flex-wrap">
+                      <span className="font-serif text-[30px] font-semibold text-[#102438] tabular-nums">
+                        {formatRecordDisplayValue(activeHospitalRecord).headline}
+                      </span>
+                      <span className="text-[14px] text-[#334E68]">bệnh viện</span>
+                      {hospitalView === 'public' && (
+                        <span className="text-[13px] font-mono text-[#0E5A9E] tabular-nums">
+                          (ước tính ~{share.publicShareApproxPct}%)
+                        </span>
+                      )}
+                      {hospitalView === 'private' && (
+                        <span className="text-[13px] font-mono text-[#B66E22] tabular-nums">
+                          (ước tính ~{share.privateShareApproxPct}%)
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-3 text-[14px] leading-relaxed text-[#334E68]">
+                      {activeHospitalRecord.mo_ta}
+                    </p>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Sub-module B: Service Volume strictly in unit "lượt" */}
+        <div className="bg-white border border-[#C9D9E8] p-6 md:p-8">
+          <div className="pb-6 border-b border-[#DCE7F2]">
+            <h3 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#102438]">
+              Khối lượng phục vụ khám, chữa bệnh năm 2026
+            </h3>
+          </div>
+
+          <div className="pt-7 space-y-8">
+            {/* Bar 1 */}
+            <div>
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-2.5">
+                <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#102438]">
+                  <FileCheck2 className="w-4 h-4 text-[#0E5A9E] shrink-0" aria-hidden="true" />
+                  <span>{sys005?.ten_chi_so}</span>
+                </span>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-serif text-[26px] font-semibold text-[#102438] tabular-nums">
+                    Khoảng 200 triệu
+                  </span>
+                  <span className="text-[14px] text-[#334E68]">lượt</span>
+                </div>
+              </div>
+              <div className="w-full h-8 bg-[#E4EEF7] overflow-hidden relative">
+                <div
+                  className="h-full bg-[#0E5A9E] w-full"
+                  role="img"
+                  aria-label="Khoảng 200 triệu lượt khám, chữa bệnh bảo hiểm y tế"
+                />
+              </div>
+              <p className="mt-2 text-[13px] text-[#526C85] leading-relaxed">
+                {sys005?.mo_ta}
+              </p>
+            </div>
+
+            {/* Bar 2 */}
+            <div>
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-2.5">
+                <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#102438]">
+                  <BedDouble className="w-4 h-4 text-[#1F75B8] shrink-0" aria-hidden="true" />
+                  <span>{sys006?.ten_chi_so}</span>
+                </span>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-serif text-[26px] font-semibold text-[#102438] tabular-nums">
+                    Trên 20 triệu
+                  </span>
+                  <span className="text-[14px] text-[#334E68]">lượt</span>
+                </div>
+              </div>
+              <div className="w-full h-8 bg-[#E4EEF7] flex overflow-hidden">
+                <div
+                  className="h-full bg-[#1F75B8]"
+                  style={{ width: '10%' }}
+                  title="20 triệu lượt"
+                />
+                <div
+                  className="h-full hatch-open-ended border-r border-dashed border-[#0E5A9E]/45"
+                  style={{ width: '5%' }}
+                  title="Trên 20 triệu lượt"
+                />
+              </div>
+              <p className="mt-2 text-[13px] text-[#526C85] leading-relaxed">
+                {sys006?.mo_ta}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
