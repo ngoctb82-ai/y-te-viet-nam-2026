@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { ArrowRight, Building2, GraduationCap, Share2 } from 'lucide-react';
 import { DataRecord, findRecord } from '../utils/dataset';
+import { useInViewOnce } from '../hooks/useDataMotion';
+import { CountUp } from './CountUp';
 
 interface SectionCapacityProps {
   records: DataRecord[];
@@ -10,6 +12,8 @@ type FlowNodeId = 'TECH-001' | 'TECH-002' | 'TECH-003';
 
 export function SectionCapacity({ records }: SectionCapacityProps) {
   const [selectedNode, setSelectedNode] = useState<FlowNodeId>('TECH-001');
+  const { ref: kpiRef, inView: kpiInView } = useInViewOnce<HTMLDivElement>();
+  const { ref: flowRef, inView: flowInView } = useInViewOnce<HTMLDivElement>();
 
   const tech001 = findRecord(records, 'TECH-001');
   const tech002 = findRecord(records, 'TECH-002');
@@ -17,7 +21,7 @@ export function SectionCapacity({ records }: SectionCapacityProps) {
 
   const nodes: {
     id: FlowNodeId;
-    metric: string;
+    numericValue: number;
     unit: string;
     shortTitle: string;
     description: string;
@@ -25,7 +29,7 @@ export function SectionCapacity({ records }: SectionCapacityProps) {
   }[] = [
     {
       id: 'TECH-001',
-      metric: '40',
+      numericValue: tech001?.gia_tri ?? 40,
       unit: 'đơn vị',
       shortTitle: 'Bệnh viện, viện trực thuộc Bộ',
       description:
@@ -35,7 +39,7 @@ export function SectionCapacity({ records }: SectionCapacityProps) {
     },
     {
       id: 'TECH-002',
-      metric: '158',
+      numericValue: tech002?.gia_tri ?? 158,
       unit: 'nội dung',
       shortTitle: 'Nội dung đào tạo triển khai',
       description:
@@ -45,7 +49,7 @@ export function SectionCapacity({ records }: SectionCapacityProps) {
     },
     {
       id: 'TECH-003',
-      metric: '160',
+      numericValue: tech003?.gia_tri ?? 160,
       unit: 'gói kỹ thuật',
       shortTitle: 'Gói kỹ thuật chuyển giao',
       description:
@@ -82,79 +86,100 @@ export function SectionCapacity({ records }: SectionCapacityProps) {
           </h2>
         </div>
 
-        {/* Three exact KPI cards (distinct units) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 border border-[#C9D9E8] bg-white divide-y md:divide-y-0 md:divide-x divide-[#DCE7F2] mb-10">
-          {nodes.map((item) => {
+        {/* Three exact KPI cards (distinct units) with staggered count-up */}
+        <div
+          ref={kpiRef}
+          className="grid grid-cols-1 md:grid-cols-3 border border-[#C9D9E8] bg-white divide-y md:divide-y-0 md:divide-x divide-[#DCE7F2] mb-10"
+        >
+          {nodes.map((item, idx) => {
             const isSelected = selectedNode === item.id;
             const Icon = item.Icon;
             return (
-              <button
+              <div
                 key={item.id}
-                type="button"
-                onClick={() => setSelectedNode(item.id)}
-                aria-pressed={isSelected}
-                className={`text-left p-6 md:p-7 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E5A9E] ${
-                  isSelected ? 'bg-[#E3EFFA]/75' : 'bg-white hover:bg-[#F1F6FB]'
-                }`}
+                style={{ transitionDelay: `${idx * 120}ms` }}
+                className={`reveal-item ${kpiInView ? 'is-visible' : ''}`}
               >
-                <div
-                  className={`w-9 h-9 mb-4 inline-flex items-center justify-center transition-colors ${
-                    isSelected
-                      ? 'bg-[#0E5A9E] text-white'
-                      : 'bg-[#E3EFFA] text-[#0E5A9E]'
+                <button
+                  type="button"
+                  onClick={() => setSelectedNode(item.id)}
+                  aria-pressed={isSelected}
+                  className={`w-full h-full text-left p-6 md:p-7 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E5A9E] ${
+                    isSelected ? 'bg-[#E3EFFA]/75' : 'bg-white hover:bg-[#F1F6FB]'
                   }`}
                 >
-                  <Icon className="w-4.5 h-4.5" strokeWidth={1.85} aria-hidden="true" />
-                </div>
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="font-serif text-[40px] font-semibold text-[#102438] tabular-nums leading-none">
-                    {item.metric}
-                  </span>
-                  <span className="text-[15px] text-[#334E68]">{item.unit}</span>
-                </div>
-                <p className="mt-3 text-[14px] font-medium text-[#102438]">
-                  {item.shortTitle}
-                </p>
-              </button>
+                  <div
+                    className={`w-9 h-9 mb-4 inline-flex items-center justify-center transition-colors ${
+                      isSelected
+                        ? 'bg-[#0E5A9E] text-white'
+                        : 'bg-[#E3EFFA] text-[#0E5A9E]'
+                    }`}
+                  >
+                    <Icon className="w-4.5 h-4.5" strokeWidth={1.85} aria-hidden="true" />
+                  </div>
+                  <div className="flex items-baseline gap-2 flex-wrap">
+                    <span className="font-serif text-[40px] font-semibold text-[#102438] leading-none">
+                      <CountUp
+                        value={item.numericValue}
+                        active={kpiInView}
+                        durationMs={850}
+                        delayMs={idx * 120}
+                      />
+                    </span>
+                    <span className="text-[15px] text-[#334E68]">{item.unit}</span>
+                  </div>
+                  <p className="mt-3 text-[14px] font-medium text-[#102438]">
+                    {item.shortTitle}
+                  </p>
+                </button>
+              </div>
             );
           })}
         </div>
 
-        {/* Full-width Interactive Flow Diagram (no inline body photo) */}
-        <div className="bg-white border border-[#C9D9E8] p-6 md:p-8">
+        {/* Full-width Interactive Flow Diagram with sequential reveal */}
+        <div
+          ref={flowRef}
+          className={`reveal-item ${flowInView ? 'is-visible' : ''} bg-white border border-[#C9D9E8] p-6 md:p-8`}
+        >
           <h3 className="text-[18px] font-semibold text-[#102438] mb-6">
             Từ bệnh viện đầu ngành đến tuyến dưới
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-4 items-stretch mb-6">
-            <button
-              type="button"
-              onClick={() => setSelectedNode('TECH-001')}
-              aria-pressed={selectedNode === 'TECH-001'}
-              className={`p-5 border text-left transition-colors cursor-pointer ${
-                selectedNode === 'TECH-001'
-                  ? 'bg-[#0E5A9E] text-white border-[#0E5A9E]'
-                  : 'bg-[#F1F6FB] text-[#102438] border-[#C9D9E8] hover:border-[#0E5A9E]'
-              }`}
+            <div
+              style={{ transitionDelay: '0ms' }}
+              className={`reveal-item ${flowInView ? 'is-visible' : ''} flex`}
             >
-              <p
-                className={`font-mono text-[11px] mb-1.5 ${
-                  selectedNode === 'TECH-001' ? 'text-white/80' : 'text-[#0E5A9E]'
+              <button
+                type="button"
+                onClick={() => setSelectedNode('TECH-001')}
+                aria-pressed={selectedNode === 'TECH-001'}
+                className={`w-full p-5 border text-left transition-colors cursor-pointer ${
+                  selectedNode === 'TECH-001'
+                    ? 'bg-[#0E5A9E] text-white border-[#0E5A9E]'
+                    : 'bg-[#F1F6FB] text-[#102438] border-[#C9D9E8] hover:border-[#0E5A9E]'
                 }`}
               >
-                Đầu ngành
-              </p>
-              <p className="font-serif text-[34px] font-semibold tabular-nums leading-tight">
-                40
-              </p>
-              <p
-                className={`text-[13px] mt-1.5 ${
-                  selectedNode === 'TECH-001' ? 'text-white/90' : 'text-[#526C85]'
-                }`}
-              >
-                bệnh viện, viện trực thuộc Bộ
-              </p>
-            </button>
+                <p
+                  className={`font-mono text-[11px] mb-1.5 ${
+                    selectedNode === 'TECH-001' ? 'text-white/80' : 'text-[#0E5A9E]'
+                  }`}
+                >
+                  Đầu ngành
+                </p>
+                <p className="font-serif text-[34px] font-semibold tabular-nums leading-tight">
+                  40
+                </p>
+                <p
+                  className={`text-[13px] mt-1.5 ${
+                    selectedNode === 'TECH-001' ? 'text-white/90' : 'text-[#526C85]'
+                  }`}
+                >
+                  bệnh viện, viện trực thuộc Bộ
+                </p>
+              </button>
+            </div>
 
             <div
               className="hidden md:flex items-center justify-center text-[#526C85]"
@@ -163,34 +188,39 @@ export function SectionCapacity({ records }: SectionCapacityProps) {
               <ArrowRight className="w-5 h-5" />
             </div>
 
-            <button
-              type="button"
-              onClick={() => setSelectedNode('TECH-002')}
-              aria-pressed={selectedNode === 'TECH-002'}
-              className={`p-5 border text-left transition-colors cursor-pointer ${
-                selectedNode === 'TECH-002'
-                  ? 'bg-[#0E5A9E] text-white border-[#0E5A9E]'
-                  : 'bg-[#F1F6FB] text-[#102438] border-[#C9D9E8] hover:border-[#0E5A9E]'
-              }`}
+            <div
+              style={{ transitionDelay: '130ms' }}
+              className={`reveal-item ${flowInView ? 'is-visible' : ''} flex`}
             >
-              <p
-                className={`font-mono text-[11px] mb-1.5 ${
-                  selectedNode === 'TECH-002' ? 'text-white/80' : 'text-[#0E5A9E]'
+              <button
+                type="button"
+                onClick={() => setSelectedNode('TECH-002')}
+                aria-pressed={selectedNode === 'TECH-002'}
+                className={`w-full p-5 border text-left transition-colors cursor-pointer ${
+                  selectedNode === 'TECH-002'
+                    ? 'bg-[#0E5A9E] text-white border-[#0E5A9E]'
+                    : 'bg-[#F1F6FB] text-[#102438] border-[#C9D9E8] hover:border-[#0E5A9E]'
                 }`}
               >
-                Đào tạo
-              </p>
-              <p className="font-serif text-[34px] font-semibold tabular-nums leading-tight">
-                158
-              </p>
-              <p
-                className={`text-[13px] mt-1.5 ${
-                  selectedNode === 'TECH-002' ? 'text-white/90' : 'text-[#526C85]'
-                }`}
-              >
-                nội dung đào tạo
-              </p>
-            </button>
+                <p
+                  className={`font-mono text-[11px] mb-1.5 ${
+                    selectedNode === 'TECH-002' ? 'text-white/80' : 'text-[#0E5A9E]'
+                  }`}
+                >
+                  Đào tạo
+                </p>
+                <p className="font-serif text-[34px] font-semibold tabular-nums leading-tight">
+                  158
+                </p>
+                <p
+                  className={`text-[13px] mt-1.5 ${
+                    selectedNode === 'TECH-002' ? 'text-white/90' : 'text-[#526C85]'
+                  }`}
+                >
+                  nội dung đào tạo
+                </p>
+              </button>
+            </div>
 
             <div
               className="hidden md:flex items-center justify-center text-[#526C85]"
@@ -199,34 +229,39 @@ export function SectionCapacity({ records }: SectionCapacityProps) {
               <ArrowRight className="w-5 h-5" />
             </div>
 
-            <button
-              type="button"
-              onClick={() => setSelectedNode('TECH-003')}
-              aria-pressed={selectedNode === 'TECH-003'}
-              className={`p-5 border text-left transition-colors cursor-pointer ${
-                selectedNode === 'TECH-003'
-                  ? 'bg-[#0E5A9E] text-white border-[#0E5A9E]'
-                  : 'bg-[#F1F6FB] text-[#102438] border-[#C9D9E8] hover:border-[#0E5A9E]'
-              }`}
+            <div
+              style={{ transitionDelay: '260ms' }}
+              className={`reveal-item ${flowInView ? 'is-visible' : ''} flex`}
             >
-              <p
-                className={`font-mono text-[11px] mb-1.5 ${
-                  selectedNode === 'TECH-003' ? 'text-white/80' : 'text-[#0E5A9E]'
+              <button
+                type="button"
+                onClick={() => setSelectedNode('TECH-003')}
+                aria-pressed={selectedNode === 'TECH-003'}
+                className={`w-full p-5 border text-left transition-colors cursor-pointer ${
+                  selectedNode === 'TECH-003'
+                    ? 'bg-[#0E5A9E] text-white border-[#0E5A9E]'
+                    : 'bg-[#F1F6FB] text-[#102438] border-[#C9D9E8] hover:border-[#0E5A9E]'
                 }`}
               >
-                Chuyển giao
-              </p>
-              <p className="font-serif text-[34px] font-semibold tabular-nums leading-tight">
-                160
-              </p>
-              <p
-                className={`text-[13px] mt-1.5 ${
-                  selectedNode === 'TECH-003' ? 'text-white/90' : 'text-[#526C85]'
-                }`}
-              >
-                gói kỹ thuật
-              </p>
-            </button>
+                <p
+                  className={`font-mono text-[11px] mb-1.5 ${
+                    selectedNode === 'TECH-003' ? 'text-white/80' : 'text-[#0E5A9E]'
+                  }`}
+                >
+                  Chuyển giao
+                </p>
+                <p className="font-serif text-[34px] font-semibold tabular-nums leading-tight">
+                  160
+                </p>
+                <p
+                  className={`text-[13px] mt-1.5 ${
+                    selectedNode === 'TECH-003' ? 'text-white/90' : 'text-[#526C85]'
+                  }`}
+                >
+                  gói kỹ thuật
+                </p>
+              </button>
+            </div>
           </div>
 
           <div className="pt-5 border-t border-[#DCE7F2]">

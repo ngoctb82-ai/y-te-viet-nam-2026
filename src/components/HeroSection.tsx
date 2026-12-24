@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Building2, ClipboardList, Smile, Users, X } from 'lucide-react';
-import { DataRecord, findRecord, formatRecordDisplayValue } from '../utils/dataset';
+import { DataRecord, findRecord } from '../utils/dataset';
+import { useInViewOnce } from '../hooks/useDataMotion';
+import { CountUp } from './CountUp';
 
 interface HeroSectionProps {
   records: DataRecord[];
@@ -54,6 +56,10 @@ const COVER_PHOTOS: CoverPhoto[] = [
 
 export function HeroSection({ records }: HeroSectionProps) {
   const [lightboxPhoto, setLightboxPhoto] = useState<CoverPhoto | null>(null);
+  const { ref: kpiRef, inView: kpiInView } = useInViewOnce<HTMLDivElement>({
+    threshold: 0.12,
+    rootMargin: '0px',
+  });
 
   useEffect(() => {
     if (!lightboxPhoto) return;
@@ -75,35 +81,46 @@ export function HeroSection({ records }: HeroSectionProps) {
       href: '#quy-mo',
       clarifier: 'Tổng số cơ sở',
       Icon: Building2,
+      prefix: 'Khoảng ',
+      target: sys001?.gia_tri ?? 50000,
+      decimals: 0,
+      suffix: '',
+      unitLabel: 'cơ sở',
     },
     {
       rec: sys005,
       href: '#quy-mo',
       clarifier: 'Lượt dịch vụ BHYT',
       Icon: ClipboardList,
+      prefix: 'Khoảng ',
+      target: (sys005?.gia_tri ?? 200000000) / 1_000_000,
+      decimals: 0,
+      suffix: ' triệu',
+      unitLabel: 'lượt',
     },
     {
       rec: acc001,
       href: '#tiep-can',
       clarifier: 'Người được khám định kỳ, sàng lọc (~87% dân số)',
       Icon: Users,
+      prefix: 'Khoảng ',
+      target: (acc001?.gia_tri ?? 89300000) / 1_000_000,
+      decimals: 1,
+      suffix: ' triệu',
+      unitLabel: 'người',
     },
     {
       rec: qlt001,
       href: '#chuyen-doi-so',
       clarifier: 'Tỷ lệ hài lòng được nêu',
       Icon: Smile,
+      prefix: 'Trên ',
+      target: qlt001?.gia_tri ?? 80,
+      decimals: 0,
+      suffix: '%',
+      unitLabel: '',
     },
-  ].filter(
-    (
-      item
-    ): item is {
-      rec: DataRecord;
-      href: string;
-      clarifier: string;
-      Icon: typeof Building2;
-    } => Boolean(item.rec)
-  );
+  ].filter((item) => Boolean(item.rec));
 
   return (
     <section
@@ -147,29 +164,42 @@ export function HeroSection({ records }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* 4-column headline KPI anchor strip */}
-        <div className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#C9D9E8] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#DCE7F2]">
-          {anchorStats.map(({ rec, href, clarifier, Icon }) => {
-            const fmt = formatRecordDisplayValue(rec);
+        {/* 4-column headline KPI anchor strip with Count-up */}
+        <div
+          ref={kpiRef}
+          className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#C9D9E8] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#DCE7F2]"
+        >
+          {anchorStats.map((item, idx) => {
+            const Icon = item.Icon;
+            const rec = item.rec!;
             return (
               <a
                 key={rec.id}
-                href={href}
-                className="group block p-6 hover:bg-[#E3EFFA]/55 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E5A9E]"
+                href={item.href}
+                style={{ transitionDelay: `${idx * 85}ms` }}
+                className={`reveal-item ${kpiInView ? 'is-visible' : ''} group block p-6 hover:bg-[#E3EFFA]/55 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E5A9E]`}
               >
                 <div className="w-9 h-9 mb-4 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E] group-hover:bg-[#0E5A9E] group-hover:text-white transition-colors">
                   <Icon className="w-4.5 h-4.5" strokeWidth={1.85} aria-hidden="true" />
                 </div>
                 <div className="flex items-baseline gap-1.5 flex-wrap">
-                  <span className="font-serif text-[28px] xl:text-[32px] font-semibold tracking-tight text-[#102438] tabular-nums group-hover:text-[#0E5A9E] transition-colors">
-                    {fmt.headline}
+                  <span className="font-serif text-[28px] xl:text-[32px] font-semibold tracking-tight text-[#102438] group-hover:text-[#0E5A9E] transition-colors">
+                    <CountUp
+                      value={item.target}
+                      active={kpiInView}
+                      durationMs={950}
+                      delayMs={idx * 90}
+                      decimals={item.decimals}
+                      prefix={item.prefix}
+                      suffix={item.suffix}
+                    />
                   </span>
-                  {rec.don_vi !== '%' && rec.don_vi !== '% trở lên' && (
-                    <span className="text-[14px] text-[#334E68]">{fmt.unitLabel}</span>
+                  {item.unitLabel && (
+                    <span className="text-[14px] text-[#334E68]">{item.unitLabel}</span>
                   )}
                 </div>
                 <p className="mt-2 text-[13px] leading-snug text-[#526C85]">
-                  {clarifier}
+                  {item.clarifier}
                 </p>
               </a>
             );

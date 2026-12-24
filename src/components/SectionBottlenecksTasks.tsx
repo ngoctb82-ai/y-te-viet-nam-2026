@@ -15,6 +15,7 @@ import {
   getLinkedGapsForTask,
   getLinkedTasksForGap,
 } from '../utils/dataset';
+import { useInViewOnce } from '../hooks/useDataMotion';
 
 interface SectionBottlenecksTasksProps {
   records: DataRecord[];
@@ -35,6 +36,8 @@ export function SectionBottlenecksTasks({
   tasks,
 }: SectionBottlenecksTasksProps) {
   const gapRecords = records.filter((r) => r.loai_gia_tri === 'qualitative');
+  const { ref: gapsRef, inView: gapsInView } = useInViewOnce<HTMLDivElement>();
+  const { ref: tasksRef, inView: tasksInView } = useInViewOnce<HTMLDivElement>();
 
   const [selectedGapId, setSelectedGapId] = useState<string | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
@@ -68,7 +71,7 @@ export function SectionBottlenecksTasks({
       className="py-16 md:py-24 border-b border-[#C9D9E8] bg-[#F1F6FB] scroll-mt-16"
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-8">
-        {/* Clean left-aligned chapter header (no inline body photo) */}
+        {/* Clean left-aligned chapter header */}
         <div className="max-w-3xl mb-10 md:mb-12">
           <div className="flex items-center gap-2 text-[12px] text-[#526C85] mb-3">
             <span className="inline-flex items-center justify-center w-6 h-6 bg-[#E3EFFA] text-[#0E5A9E] shrink-0">
@@ -86,10 +89,10 @@ export function SectionBottlenecksTasks({
           </h2>
         </div>
 
-        {/* Two-column interactive linking matrix */}
+        {/* Two-column interactive linking matrix with staggered scroll reveal */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left column: 5 qualitative bottlenecks */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24">
+          <div ref={gapsRef} className="lg:col-span-5 lg:sticky lg:top-24">
             <div className="flex items-baseline justify-between gap-3 pb-3 mb-4 border-b border-[#102438]">
               <h3 className="text-[16px] font-semibold text-[#102438]">
                 5 điểm nghẽn
@@ -100,41 +103,46 @@ export function SectionBottlenecksTasks({
             </div>
 
             <div className="space-y-2.5">
-              {gapRecords.map((gap) => {
+              {gapRecords.map((gap, idx) => {
                 const isSelected = selectedGapId === gap.id;
                 const isHighlighted = highlightedGapIds.has(gap.id);
                 const isDimmed = (selectedGapId || selectedTaskId) && !isHighlighted;
 
                 return (
-                  <button
+                  <div
                     key={gap.id}
-                    type="button"
-                    onClick={() => handleSelectGap(gap.id)}
-                    aria-pressed={isSelected}
-                    className={`w-full text-left px-4 py-3.5 border transition-all cursor-pointer flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8F3A2E] ${
-                      isSelected
-                        ? 'bg-[#F7EBE9]/85 border-[#8F3A2E]'
-                        : isHighlighted
-                          ? 'bg-[#F7EBE9]/55 border-[#8F3A2E]/60'
-                          : 'bg-white border-[#C9D9E8] hover:border-[#8F3A2E]/60'
-                    } ${isDimmed ? 'opacity-50' : 'opacity-100'}`}
+                    style={{ transitionDelay: `${idx * 75}ms` }}
+                    className={`reveal-item ${gapsInView ? 'is-visible' : ''}`}
                   >
-                    <AlertCircle
-                      className="w-4 h-4 text-[#8F3A2E] shrink-0 mt-0.5"
-                      strokeWidth={1.85}
-                      aria-hidden="true"
-                    />
-                    <h4 className="text-[14px] font-semibold text-[#102438] leading-snug">
-                      {gap.ten_chi_so}
-                    </h4>
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectGap(gap.id)}
+                      aria-pressed={isSelected}
+                      className={`w-full text-left px-4 py-3.5 border transition-all cursor-pointer flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8F3A2E] ${
+                        isSelected
+                          ? 'bg-[#F7EBE9]/85 border-[#8F3A2E]'
+                          : isHighlighted
+                            ? 'bg-[#F7EBE9]/55 border-[#8F3A2E]/60'
+                            : 'bg-white border-[#C9D9E8] hover:border-[#8F3A2E]/60'
+                      } ${isDimmed ? 'opacity-50' : 'opacity-100'}`}
+                    >
+                      <AlertCircle
+                        className="w-4 h-4 text-[#8F3A2E] shrink-0 mt-0.5"
+                        strokeWidth={1.85}
+                        aria-hidden="true"
+                      />
+                      <h4 className="text-[14px] font-semibold text-[#102438] leading-snug">
+                        {gap.ten_chi_so}
+                      </h4>
+                    </button>
+                  </div>
                 );
               })}
             </div>
           </div>
 
           {/* Right column: 6 tasks for 2027 */}
-          <div className="lg:col-span-7">
+          <div ref={tasksRef} className="lg:col-span-7">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3 mb-4 border-b border-[#0E5A9E]">
               <h3 className="text-[16px] font-semibold text-[#102438]">
                 6 nhiệm vụ trọng tâm năm 2027
@@ -152,37 +160,42 @@ export function SectionBottlenecksTasks({
                 const Icon = TASK_ICONS[idx % TASK_ICONS.length];
 
                 return (
-                  <button
+                  <div
                     key={task.id}
-                    type="button"
-                    onClick={() => handleSelectTask(task.id)}
-                    aria-pressed={isSelected}
-                    className={`w-full text-left p-5 border transition-all cursor-pointer flex items-start gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E5A9E] ${
-                      isSelected
-                        ? 'bg-[#E3EFFA] border-[#0E5A9E]'
-                        : isHighlighted
-                          ? 'bg-[#E3EFFA]/70 border-[#0E5A9E]/75'
-                          : 'bg-white border-[#C9D9E8] hover:border-[#0E5A9E]/65'
-                    } ${isDimmed ? 'opacity-50' : 'opacity-100'}`}
+                    style={{ transitionDelay: `${idx * 90}ms` }}
+                    className={`reveal-item ${tasksInView ? 'is-visible' : ''}`}
                   >
-                    <span
-                      className={`w-9 h-9 inline-flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                        isSelected || isHighlighted
-                          ? 'bg-[#0E5A9E] text-white'
-                          : 'bg-[#E3EFFA] text-[#0E5A9E]'
-                      }`}
+                    <button
+                      type="button"
+                      onClick={() => handleSelectTask(task.id)}
+                      aria-pressed={isSelected}
+                      className={`w-full text-left p-5 border transition-all cursor-pointer flex items-start gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E5A9E] ${
+                        isSelected
+                          ? 'bg-[#E3EFFA] border-[#0E5A9E]'
+                          : isHighlighted
+                            ? 'bg-[#E3EFFA]/70 border-[#0E5A9E]/75'
+                            : 'bg-white border-[#C9D9E8] hover:border-[#0E5A9E]/65'
+                      } ${isDimmed ? 'opacity-50' : 'opacity-100'}`}
                     >
-                      <Icon className="w-4.5 h-4.5" strokeWidth={1.85} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h4 className="text-[15px] font-semibold text-[#102438] leading-snug">
-                        {task.nhiem_vu_2027}
-                      </h4>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-[#334E68]">
-                        {task.mo_ta}
-                      </p>
-                    </div>
-                  </button>
+                      <span
+                        className={`w-9 h-9 inline-flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                          isSelected || isHighlighted
+                            ? 'bg-[#0E5A9E] text-white'
+                            : 'bg-[#E3EFFA] text-[#0E5A9E]'
+                        }`}
+                      >
+                        <Icon className="w-4.5 h-4.5" strokeWidth={1.85} aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h4 className="text-[15px] font-semibold text-[#102438] leading-snug">
+                          {task.nhiem_vu_2027}
+                        </h4>
+                        <p className="mt-1.5 text-[13px] leading-relaxed text-[#334E68]">
+                          {task.mo_ta}
+                        </p>
+                      </div>
+                    </button>
+                  </div>
                 );
               })}
             </div>

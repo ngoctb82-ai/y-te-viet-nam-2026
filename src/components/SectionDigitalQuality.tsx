@@ -16,6 +16,8 @@ import {
   findRecord,
   formatRecordDisplayValue,
 } from '../utils/dataset';
+import { useInViewOnce } from '../hooks/useDataMotion';
+import { CountUp } from './CountUp';
 
 interface SectionDigitalQualityProps {
   records: DataRecord[];
@@ -30,6 +32,10 @@ const DIGITAL_ICONS: Record<string, typeof FileHeart> = {
 const POLICY_ICONS = [Scale, Landmark, FileText, BookOpenCheck, ScrollText];
 
 export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
+  const { ref: kpiRef, inView: kpiInView } = useInViewOnce<HTMLDivElement>();
+  const { ref: qltRef, inView: qltInView } = useInViewOnce<HTMLDivElement>();
+  const { ref: polRef, inView: polInView } = useInViewOnce<HTMLDivElement>();
+
   const dig001 = findRecord(records, 'DIG-001');
   const dig002 = findRecord(records, 'DIG-002');
   const dig003 = findRecord(records, 'DIG-003');
@@ -37,6 +43,7 @@ export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
 
   const digitalList = [dig001, dig002, dig003].filter((r): r is DataRecord => Boolean(r));
   const inst = computeInstitutionalSummary(records);
+  const satisfactionPct = qlt001?.gia_tri ?? 80;
 
   return (
     <section
@@ -63,22 +70,31 @@ export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
           </h2>
         </div>
 
-        {/* Three independent Digital KPI cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-10">
-          {digitalList.map((rec) => {
+        {/* Three independent Digital KPI cards with Count-up */}
+        <div
+          ref={kpiRef}
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-10"
+        >
+          {digitalList.map((rec, idx) => {
             const fmt = formatRecordDisplayValue(rec);
             const Icon = DIGITAL_ICONS[rec.id] ?? Database;
             return (
               <div
                 key={rec.id}
-                className="flex flex-col h-full text-left p-6 bg-white border border-[#C9D9E8]"
+                style={{ transitionDelay: `${idx * 110}ms` }}
+                className={`reveal-item ${kpiInView ? 'is-visible' : ''} flex flex-col h-full text-left p-6 bg-white border border-[#C9D9E8]`}
               >
                 <div className="w-10 h-10 mb-4 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E]">
                   <Icon className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
                 </div>
                 <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="font-serif text-[34px] font-semibold text-[#102438] tabular-nums leading-none">
-                    {fmt.numberOnly}
+                  <span className="font-serif text-[34px] font-semibold text-[#102438] leading-none">
+                    <CountUp
+                      value={rec.gia_tri ?? 0}
+                      active={kpiInView}
+                      durationMs={1050}
+                      delayMs={idx * 110}
+                    />
                   </span>
                   <span className="text-[14px] text-[#334E68]">{fmt.unitLabel}</span>
                 </div>
@@ -93,8 +109,11 @@ export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
           })}
         </div>
 
-        {/* Quality & Satisfaction — Full-width balanced card (no inline body photo) */}
-        <div className="bg-white border border-[#C9D9E8] p-6 md:p-8 mb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {/* Quality & Satisfaction — Animated count-up + open-ended threshold bar */}
+        <div
+          ref={qltRef}
+          className={`reveal-item ${qltInView ? 'is-visible' : ''} bg-white border border-[#C9D9E8] p-6 md:p-8 mb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center`}
+        >
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E] shrink-0">
@@ -105,8 +124,14 @@ export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
               </h3>
             </div>
             <div className="mt-3 flex items-baseline gap-2.5 flex-wrap">
-              <span className="font-serif text-[44px] font-semibold text-[#0E5A9E] tabular-nums leading-none">
-                Trên 80%
+              <span className="font-serif text-[44px] font-semibold text-[#0E5A9E] leading-none">
+                <CountUp
+                  value={satisfactionPct}
+                  active={qltInView}
+                  durationMs={950}
+                  prefix="Trên "
+                  suffix="%"
+                />
               </span>
             </div>
             <p className="mt-3 text-[14px] leading-relaxed text-[#334E68]">
@@ -121,17 +146,22 @@ export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
               aria-label="Tỷ lệ hài lòng của người bệnh đạt trên 80%"
             >
               <div
-                className="h-full bg-[#0E5A9E] flex items-center justify-end pr-3.5"
-                style={{ width: '80%' }}
+                className={`bar-grow ${qltInView ? 'is-visible' : ''} h-full flex w-full`}
+                style={{ transitionDelay: '100ms' }}
               >
-                <span className="font-mono text-[13px] text-white tabular-nums">
-                  Ngưỡng 80%
-                </span>
+                <div
+                  className="h-full bg-[#0E5A9E] flex items-center justify-end pr-3.5"
+                  style={{ width: `${satisfactionPct}%` }}
+                >
+                  <span className="font-mono text-[13px] text-white tabular-nums">
+                    Ngưỡng {satisfactionPct}%
+                  </span>
+                </div>
+                <div
+                  className="h-full hatch-open-ended border-l border-dashed border-[#0E5A9E]/60"
+                  style={{ width: `${100 - satisfactionPct}%` }}
+                />
               </div>
-              <div
-                className="h-full hatch-open-ended border-l border-dashed border-[#0E5A9E]/60"
-                style={{ width: '20%' }}
-              />
             </div>
             <div className="mt-2.5 flex items-center justify-between text-[11px] font-mono text-[#526C85] tabular-nums">
               <span>0%</span>
@@ -141,8 +171,11 @@ export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
           </div>
         </div>
 
-        {/* Institutional Policy Support */}
-        <div className="bg-white border border-[#C9D9E8] p-6 md:p-8">
+        {/* Institutional Policy Support with sequential reveal & count-up */}
+        <div
+          ref={polRef}
+          className={`reveal-item ${polInView ? 'is-visible' : ''} bg-white border border-[#C9D9E8] p-6 md:p-8`}
+        >
           <div className="pb-5 border-b border-[#DCE7F2]">
             <p className="text-[12px] text-[#526C85] mb-1">
               Kết quả hoàn thiện thể chế năm 2026
@@ -152,18 +185,26 @@ export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
             </h3>
           </div>
 
-          {/* 5 issued / submitted quantitative records */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#DCE7F2]">
             {inst.issuedRecords.map((rec, idx) => {
               const Icon = POLICY_ICONS[idx % POLICY_ICONS.length];
               return (
-                <div key={rec.id} className="pt-5 sm:px-4 first:sm:pl-0 last:sm:pr-0">
+                <div
+                  key={rec.id}
+                  style={{ transitionDelay: `${idx * 75}ms` }}
+                  className={`reveal-item ${polInView ? 'is-visible' : ''} pt-5 sm:px-4 first:sm:pl-0 last:sm:pr-0`}
+                >
                   <div className="w-8 h-8 mb-3 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E]">
                     <Icon className="w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
                   </div>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="font-serif text-[32px] font-semibold text-[#102438] tabular-nums leading-none">
-                      {rec.gia_tri}
+                    <span className="font-serif text-[32px] font-semibold text-[#102438] leading-none">
+                      <CountUp
+                        value={rec.gia_tri ?? 0}
+                        active={polInView}
+                        durationMs={700}
+                        delayMs={idx * 75}
+                      />
                     </span>
                     <span className="text-[13px] text-[#334E68]">{rec.don_vi}</span>
                   </div>
