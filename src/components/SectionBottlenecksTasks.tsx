@@ -82,7 +82,7 @@ export function SectionBottlenecksTasks({
             id="heading-diem-nghen"
             className="font-serif text-[30px] sm:text-[36px] font-semibold leading-[1.18] text-[#102438]"
           >
-            Năm vấn đề điểm nghẽn và sáu nhiệm vụ trọng tâm
+            Năm điểm nghẽn và sáu nhiệm vụ trọng tâm
           </h2>
         </div>
 
@@ -92,7 +92,7 @@ export function SectionBottlenecksTasks({
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <div className="flex items-baseline justify-between gap-3 pb-3 mb-4 border-b border-[#102438]">
               <h3 className="text-[16px] font-semibold text-[#102438]">
-                5 vấn đề điểm nghẽn
+                5 điểm nghẽn
               </h3>
               <span className="text-[12px] text-[#8F3A2E] font-medium whitespace-nowrap">
                 Định tính
