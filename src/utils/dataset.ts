@@ -307,7 +307,7 @@ export const GAP_TASK_RELATIONS: GapTaskRelation[] = [
     gapId: 'GAP-005',
     taskIds: ['2027-01', '2027-06'],
     rationale:
-      'Tháo gỡ vướng mắc về thuốc, thiết bị y tế, tài chính, mua sắm, đấu thầu và thanh toán BHYT gắn trực tiếp với rà soát quy định và tăng cường kiểm tra, giám sát.',
+      'Tháo gỡ vướng mắc về thuốc, thiết bị y tế, tài chính, mua sắm, đấu thầu và thanh toán bảo hiểm y tế gắn trực tiếp với rà soát quy định và tăng cường kiểm tra, giám sát.',
   },
 ];
 
@@ -334,8 +334,8 @@ export const GAP_005_SUBTOPICS = [
   },
   {
     key: 'bhyt',
-    label: 'Thanh toán BHYT',
-    note: 'Liên kết trực tiếp nhiệm vụ 2027-06: tháo gỡ vướng mắc BHYT, bảo đảm quyền lợi người bệnh và sử dụng quỹ hiệu quả.',
+    label: 'Thanh toán bảo hiểm y tế',
+    note: 'Liên kết trực tiếp nhiệm vụ 2027-06: tháo gỡ vướng mắc bảo hiểm y tế, bảo đảm quyền lợi người bệnh và sử dụng quỹ hiệu quả.',
   },
 ];
 
@@ -365,3 +365,113 @@ export function getQualifierDisplayLabel(kind: ValueKind): string {
       return 'Vấn đề định tính';
   }
 }
+
+export interface StandardTier {
+  id: 'parts' | 'chapters' | 'standards' | 'criteria';
+  count: number;
+  displayCount: string;
+  label: string;
+  shortRole: string;
+  detail: string;
+}
+
+export const ADVANCED_STANDARD_TIERS: StandardTier[] = [
+  {
+    id: 'parts',
+    count: 3,
+    displayCount: '03',
+    label: 'phần',
+    shortRole: 'Khung cấu trúc cấp cao',
+    detail:
+      '03 phần là cấp phân chia cao nhất trong Bộ Tiêu chuẩn chất lượng nâng cao đối với bệnh viện theo Quyết định số 3757/QĐ-BYT. Tài liệu hiện có chưa nêu tên chi tiết từng phần.',
+  },
+  {
+    id: 'chapters',
+    count: 8,
+    displayCount: '08',
+    label: 'chương',
+    shortRole: 'Nhóm lĩnh vực chuyên đề',
+    detail:
+      '08 chương tổ chức các yêu cầu đánh giá nằm trong 03 phần của bộ tiêu chuẩn. Không tự gán tên chương khi chưa có phụ lục gốc của Quyết định số 3757/QĐ-BYT.',
+  },
+  {
+    id: 'standards',
+    count: 112,
+    displayCount: '112',
+    label: 'tiêu chuẩn',
+    shortRole: 'Chuẩn mực đánh giá cụ thể',
+    detail:
+      '112 tiêu chuẩn cụ thể hóa các yêu cầu nâng cao chất lượng bệnh viện thuộc 08 chương. Số liệu phản ánh cấu trúc văn bản đã ban hành.',
+  },
+  {
+    id: 'criteria',
+    count: 2026,
+    displayCount: '2.026',
+    label: 'tiêu chí',
+    shortRole: 'Mức đánh giá chi tiết',
+    detail:
+      '2.026 tiêu chí đánh giá là cấp chi tiết nhất trong bộ tiêu chuẩn theo Quyết định số 3757/QĐ-BYT, dùng để đo lường thực chất chất lượng bệnh viện.',
+  },
+];
+
+export interface NetworkRoleInfo {
+  id: 'directing' | 'receiving';
+  title: string;
+  summary: string;
+  duties: string[];
+}
+
+export const DECISION_3919_ROLES: NetworkRoleInfo[] = [
+  {
+    id: 'directing',
+    title: 'Đơn vị chỉ đạo',
+    summary:
+      'Các bệnh viện, viện có năng lực chuyên sâu thực hiện vai trò hỗ trợ kỹ thuật theo phân công của Quyết định số 3919/QĐ-BYT.',
+    duties: [
+      'Đào tạo nhân lực chuyên môn cho cơ sở tiếp nhận.',
+      'Chuyển giao kỹ thuật theo nhu cầu đã thống nhất.',
+      'Hội chẩn chuyên môn hỗ trợ chẩn đoán và điều trị.',
+      'Đánh giá kết quả thực hiện sau hỗ trợ, chuyển giao.',
+    ],
+  },
+  {
+    id: 'receiving',
+    title: 'Đơn vị tiếp nhận',
+    summary:
+      'Các cơ sở khám bệnh, chữa bệnh tại địa phương tiếp nhận hỗ trợ chuyên môn kỹ thuật và chủ động tổ chức triển khai.',
+    duties: [
+      'Xác định nhu cầu đào tạo và chuyển giao kỹ thuật thực tế.',
+      'Tổ chức triển khai tiếp nhận tại cơ sở.',
+      'Duy trì và vận hành kỹ thuật sau khi được chuyển giao.',
+    ],
+  },
+];
+
+export interface RegionSchematic {
+  id: 'north' | 'central' | 'south';
+  name: string;
+  subtitle: string;
+  note: string;
+}
+
+export const VIETNAM_REGIONS_INFO: RegionSchematic[] = [
+  {
+    id: 'north',
+    name: 'Khu vực phía Bắc',
+    subtitle: 'Thuộc phạm vi phân công toàn quốc (34 tỉnh, thành phố)',
+    note: 'Quyết định số 3919/QĐ-BYT ngày 14/12/2026 phân công trên 34 tỉnh, thành phố và 34 nhóm chuyên khoa, lĩnh vực chuyên môn. Danh sách từng bệnh viện chỉ đạo và địa phương tiếp nhận chưa được đính kèm trong nguồn hiện tại.',
+  },
+  {
+    id: 'central',
+    name: 'Khu vực miền Trung – Tây Nguyên',
+    subtitle: 'Thuộc phạm vi phân công toàn quốc (34 tỉnh, thành phố)',
+    note: 'Nguyên tắc chung theo Quyết định số 3919/QĐ-BYT: đơn vị chỉ đạo đào tạo, chuyển giao kỹ thuật, hội chẩn và đánh giá kết quả; đơn vị tiếp nhận xác định nhu cầu, tổ chức triển khai và duy trì kỹ thuật.',
+  },
+  {
+    id: 'south',
+    name: 'Khu vực phía Nam',
+    subtitle: 'Thuộc phạm vi phân công toàn quốc (34 tỉnh, thành phố)',
+    note: 'Tệp PowerPoint minh họa trường hợp cụ thể tại khu vực phía Nam chưa được đính kèm. Hệ thống không tự gán tên bệnh viện, vai trò trực tiếp phụ trách hoặc vai trò phối hợp khi chưa có dữ liệu slide gốc.',
+  },
+];
+

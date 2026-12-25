@@ -11,7 +11,11 @@ export function SectionAccess({ records }: SectionAccessProps) {
   const { ref: cardRef, inView: cardInView } = useInViewOnce<HTMLDivElement>();
   const acc001 = findRecord(records, 'ACC-001');
   const acc002 = findRecord(records, 'ACC-002');
-  const pct = acc002?.gia_tri ?? 87;
+  const pct = acc002?.gia_tri ?? 90;
+
+  const radius = 56;
+  const circumference = 2 * Math.PI * radius;
+  const progressArc = (pct / 100) * circumference;
 
   return (
     <section
@@ -28,7 +32,7 @@ export function SectionAccess({ records }: SectionAccessProps) {
             </span>
             <span className="font-mono text-[#0E5A9E] font-medium">02</span>
             <span aria-hidden="true">·</span>
-            <span>Tiếp cận chăm sóc sức khỏe</span>
+            <span>Tiếp cận dịch vụ</span>
           </div>
           <h2
             id="heading-tiep-can"
@@ -38,81 +42,120 @@ export function SectionAccess({ records }: SectionAccessProps) {
           </h2>
         </div>
 
-        {/* Clean 2-column balanced metrics band with animated count-up & progress bar */}
+        {/* Balanced metrics band: Khoảng 90 triệu người + radial 90% ring + progress bar */}
         <div
           ref={cardRef}
-          className={`reveal-item ${cardInView ? 'is-visible' : ''} bg-white border border-[#C9D9E8] p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center`}
+          className={`reveal-item ${cardInView ? 'is-visible' : ''} bg-white border border-[#C9D9E8] p-6 md:p-10`}
         >
-          {/* Primary KPI */}
-          <div className="lg:col-span-5 lg:pr-8 lg:border-r border-[#DCE7F2]">
-            <div className="w-10 h-10 mb-4 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E]">
-              <Users className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
-            </div>
-            <div className="flex items-baseline gap-2 flex-wrap">
-              <span className="font-serif text-[40px] sm:text-[48px] font-semibold tracking-tight text-[#102438] leading-none">
-                <CountUp
-                  value={(acc001?.gia_tri ?? 89300000) / 1_000_000}
-                  active={cardInView}
-                  durationMs={1050}
-                  decimals={1}
-                  prefix="Khoảng "
-                  suffix=" triệu"
-                />
-              </span>
-              <span className="text-[17px] text-[#334E68]">người</span>
-            </div>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#334E68]">
-              {acc001?.mo_ta}
-            </p>
-          </div>
-
-          {/* Progress bar */}
-          <div className="lg:col-span-7">
-            <div className="flex items-center justify-between gap-4 mb-4 flex-wrap">
-              <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#102438]">
-                <ShieldCheck className="w-4.5 h-4.5 text-[#0E5A9E] shrink-0" aria-hidden="true" />
-                <span>Tỷ lệ dân số được khám sức khỏe, sàng lọc</span>
-              </span>
-              <span className="font-serif text-[32px] font-semibold text-[#0E5A9E] shrink-0 leading-none">
-                <CountUp
-                  value={pct}
-                  active={cardInView}
-                  durationMs={1000}
-                  delayMs={120}
-                  prefix="Khoảng "
-                  suffix="%"
-                />
-              </span>
-            </div>
-
-            <div
-              className="w-full h-11 bg-[#E4EEF7] flex overflow-hidden border border-[#C9D9E8]"
-              role="img"
-              aria-label="Khoảng 87% dân số được khám sức khỏe định kỳ, sàng lọc trên thang 100%"
-            >
-              <div
-                className={`bar-grow ${cardInView ? 'is-visible' : ''} h-full flex w-full`}
-                style={{ transitionDelay: '120ms' }}
-              >
-                <div
-                  className="h-full bg-[#0E5A9E] flex items-center justify-end pr-3.5"
-                  style={{ width: `${pct}%` }}
-                >
-                  <span className="font-mono text-[13px] text-white font-medium tabular-nums">
-                    ~{pct}%
-                  </span>
-                </div>
-                <div
-                  className="h-full hatch-gap"
-                  style={{ width: `${100 - pct}%` }}
-                />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Primary KPI: Khoảng 90 triệu người */}
+            <div className="lg:col-span-5 lg:pr-8 lg:border-r border-[#DCE7F2]">
+              <div className="w-10 h-10 mb-4 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E]">
+                <Users className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
               </div>
+              <div className="flex items-baseline gap-2 flex-wrap">
+                <span className="font-serif text-[40px] sm:text-[48px] font-semibold tracking-tight text-[#102438] leading-none">
+                  <CountUp
+                    value={(acc001?.gia_tri ?? 90000000) / 1_000_000}
+                    active={cardInView}
+                    durationMs={1000}
+                    decimals={0}
+                    prefix="Khoảng "
+                    suffix=" triệu"
+                  />
+                </span>
+                <span className="text-[17px] text-[#334E68]">người</span>
+              </div>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#334E68]">
+                Khoảng 90 triệu người được khám sức khỏe định kỳ, khám sàng lọc, tương đương khoảng 90% dân số.
+              </p>
             </div>
 
-            <div className="mt-2.5 flex items-center justify-between text-[11px] font-mono text-[#526C85] tabular-nums">
-              <span>0%</span>
-              <span>50%</span>
-              <span>100%</span>
+            {/* Radial ring + progress bar for 90% */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+              <div className="sm:col-span-5 flex flex-col items-center">
+                <svg
+                  viewBox="0 0 144 144"
+                  className="w-36 h-36"
+                  role="img"
+                  aria-label="Vòng tròn tỷ lệ 90% dân số được khám sức khỏe định kỳ, sàng lọc"
+                >
+                  <circle
+                    cx="72"
+                    cy="72"
+                    r={radius}
+                    fill="none"
+                    stroke="#DCE7F2"
+                    strokeWidth="14"
+                  />
+                  <circle
+                    cx="72"
+                    cy="72"
+                    r={radius}
+                    fill="none"
+                    stroke="#0E5A9E"
+                    strokeWidth="14"
+                    strokeLinecap="butt"
+                    strokeDasharray={`${cardInView ? progressArc : 0} ${circumference}`}
+                    strokeDashoffset={0}
+                    transform="rotate(-90 72 72)"
+                    className="donut-segment"
+                  />
+                  <text
+                    x="72"
+                    y="68"
+                    textAnchor="middle"
+                    className="fill-[#102438] font-serif text-[26px] font-semibold tabular-nums"
+                  >
+                    90%
+                  </text>
+                  <text
+                    x="72"
+                    y="88"
+                    textAnchor="middle"
+                    className="fill-[#526C85] font-sans text-[11px]"
+                  >
+                    dân số
+                  </text>
+                </svg>
+              </div>
+
+              <div className="sm:col-span-7">
+                <div className="flex items-center gap-2 mb-3 text-[15px] font-semibold text-[#102438]">
+                  <ShieldCheck className="w-4.5 h-4.5 text-[#0E5A9E] shrink-0" aria-hidden="true" />
+                  <span>Tỷ lệ dân số được khám, sàng lọc</span>
+                </div>
+
+                <div
+                  className="w-full h-9 bg-[#E4EEF7] flex overflow-hidden border border-[#C9D9E8]"
+                  role="img"
+                  aria-label="Khoảng 90% dân số được khám sức khỏe định kỳ, sàng lọc trên thang 100%"
+                >
+                  <div
+                    className={`bar-grow ${cardInView ? 'is-visible' : ''} h-full flex w-full`}
+                    style={{ transitionDelay: '120ms' }}
+                  >
+                    <div
+                      className="h-full bg-[#0E5A9E] flex items-center justify-end pr-3"
+                      style={{ width: `${pct}%` }}
+                    >
+                      <span className="font-mono text-[12px] text-white font-medium tabular-nums">
+                        Khoảng 90%
+                      </span>
+                    </div>
+                    <div
+                      className="h-full hatch-gap"
+                      style={{ width: `${100 - pct}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-[#526C85] tabular-nums">
+                  <span>0%</span>
+                  <span>50%</span>
+                  <span>100%</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

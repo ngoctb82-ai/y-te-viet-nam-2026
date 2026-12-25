@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Building2, ClipboardList, Smile, Users, X } from 'lucide-react';
-import { DataRecord, findRecord } from '../utils/dataset';
-import { useInViewOnce } from '../hooks/useDataMotion';
-import { CountUp } from './CountUp';
+import { ArrowDownRight, X } from 'lucide-react';
+import { DataRecord } from '../utils/dataset';
 
 interface HeroSectionProps {
   records: DataRecord[];
@@ -18,48 +16,77 @@ interface CoverPhoto {
 
 const COVER_PHOTOS: CoverPhoto[] = [
   {
-    src: '/assets/aistudio/838620484_1104745795621354_2275521517597933235_n_bee30f02.jpg',
-    alt: 'Đội ngũ bác sĩ phẫu thuật tập trung cao độ trong ca mổ chuyên sâu',
+    src: '/assets/cover/tham-hoi-benh-nhan-noi-tru.jpg',
+    alt: 'Thủ tướng Chính phủ cùng lãnh đạo ngành y tế thăm hỏi, động viên bệnh nhân đang điều trị nội trú',
     positionClass: 'object-center',
     spanClass: 'col-span-12 sm:col-span-7',
-    aspectClass: 'aspect-[3/2]',
+    aspectClass: 'aspect-[16/10] sm:aspect-[3/2]',
   },
   {
-    src: '/assets/aistudio/1797757704201_5899761460422101918_5899761460422101918_0e1180f8f2e2baa8005694850612b287_d728456c.jpg',
-    alt: 'Nhân viên y tế tuyến cơ sở đo huyết áp và khám sức khỏe cho người cao tuổi',
-    positionClass: 'object-top',
+    src: '/assets/cover/khao-sat-xe-cap-cuu.jpg',
+    alt: 'Lãnh đạo Bộ Y tế và đoàn công tác khảo sát trang thiết bị hiện đại trên xe cấp cứu chuyên dụng',
+    positionClass: 'object-center',
     spanClass: 'col-span-12 sm:col-span-5',
     aspectClass: 'aspect-[3/2] sm:aspect-auto sm:h-full',
   },
   {
-    src: '/assets/aistudio/C2389.00_03_20_29.Still001_a06f4375.jpg',
-    alt: 'Hoạt động chuyển giao kỹ thuật và quan sát phẫu thuật vi phẫu tại phòng mổ',
+    src: '/assets/cover/cap-cuu-115-hai-phong.jpg',
+    alt: 'Mạng lưới cấp cứu ngoại viện quốc gia “Vì sự an toàn cộng đồng” – Trung tâm Cấp cứu 115 Hải Phòng',
     positionClass: 'object-center',
     spanClass: 'col-span-6 sm:col-span-4',
     aspectClass: 'aspect-[4/3]',
   },
   {
-    src: '/assets/aistudio/939721377_2379119225826432_1126987593024861089_n_1b83d967.jpg',
-    alt: 'Ê-kíp phẫu thuật phối hợp trong phòng mổ hiện đại',
-    positionClass: 'object-top',
+    src: '/assets/cover/an-toan-nguoi-benh-2026.jpg',
+    alt: 'Lễ mít tinh hưởng ứng Ngày An toàn người bệnh thế giới 17/9/2026 – Cam kết hành động vì an toàn người bệnh',
+    positionClass: 'object-center',
     spanClass: 'col-span-6 sm:col-span-4',
     aspectClass: 'aspect-[4/3]',
   },
   {
-    src: '/assets/aistudio/hang-ngan-tre-sinh-non-chao-doi-tai-tam-anh_ca52fe85.jpg',
-    alt: 'Chăm sóc và nuôi dưỡng trẻ sinh non khỏe mạnh tại bệnh viện',
+    src: '/assets/cover/tuan-le-khang-thuoc-2026.jpg',
+    alt: 'Tuần lễ nâng cao nhận thức về kháng thuốc (18–24/11/2026) – Chương trình Một Sức khỏe (One Health)',
     positionClass: 'object-center',
     spanClass: 'col-span-12 sm:col-span-4',
     aspectClass: 'aspect-[16/10] sm:aspect-[4/3]',
   },
 ];
 
-export function HeroSection({ records }: HeroSectionProps) {
+const CHAPTER_INDEX = [
+  {
+    order: '01',
+    href: '#quy-mo',
+    title: 'Quy mô hệ thống',
+    desc: 'Cơ sở, bệnh viện và khối lượng lượt khám',
+  },
+  {
+    order: '02',
+    href: '#tiep-can',
+    title: 'Tiếp cận dịch vụ',
+    desc: 'Độ bao phủ khám định kỳ, sàng lọc',
+  },
+  {
+    order: '03',
+    href: '#chuyen-mon',
+    title: 'Chỉ đạo chuyên môn kỹ thuật',
+    desc: 'Quy trình, mạng lưới và chuyển giao',
+  },
+  {
+    order: '04',
+    href: '#chuyen-doi-so',
+    title: 'Chuyển đổi số',
+    desc: 'Hồ sơ điện tử, dữ liệu và thể chế',
+  },
+  {
+    order: '05',
+    href: '#diem-nghen-2027',
+    title: 'Nhiệm vụ 2027',
+    desc: 'Điểm nghẽn và sáu trọng tâm hành động',
+  },
+];
+
+export function HeroSection({ records: _records }: HeroSectionProps) {
   const [lightboxPhoto, setLightboxPhoto] = useState<CoverPhoto | null>(null);
-  const { ref: kpiRef, inView: kpiInView } = useInViewOnce<HTMLDivElement>({
-    threshold: 0.12,
-    rootMargin: '0px',
-  });
 
   useEffect(() => {
     if (!lightboxPhoto) return;
@@ -70,67 +97,14 @@ export function HeroSection({ records }: HeroSectionProps) {
     return () => window.removeEventListener('keydown', handleKey);
   }, [lightboxPhoto]);
 
-  const sys001 = findRecord(records, 'SYS-001');
-  const sys005 = findRecord(records, 'SYS-005');
-  const acc001 = findRecord(records, 'ACC-001');
-  const qlt001 = findRecord(records, 'QLT-001');
-
-  const anchorStats = [
-    {
-      rec: sys001,
-      href: '#quy-mo',
-      clarifier: 'Tổng số cơ sở',
-      Icon: Building2,
-      prefix: 'Khoảng ',
-      target: sys001?.gia_tri ?? 50000,
-      decimals: 0,
-      suffix: '',
-      unitLabel: 'cơ sở',
-    },
-    {
-      rec: sys005,
-      href: '#quy-mo',
-      clarifier: 'Lượt dịch vụ BHYT',
-      Icon: ClipboardList,
-      prefix: 'Khoảng ',
-      target: (sys005?.gia_tri ?? 200000000) / 1_000_000,
-      decimals: 0,
-      suffix: ' triệu',
-      unitLabel: 'lượt',
-    },
-    {
-      rec: acc001,
-      href: '#tiep-can',
-      clarifier: 'Người được khám định kỳ, sàng lọc (~87% dân số)',
-      Icon: Users,
-      prefix: 'Khoảng ',
-      target: (acc001?.gia_tri ?? 89300000) / 1_000_000,
-      decimals: 1,
-      suffix: ' triệu',
-      unitLabel: 'người',
-    },
-    {
-      rec: qlt001,
-      href: '#chuyen-doi-so',
-      clarifier: 'Tỷ lệ hài lòng được nêu',
-      Icon: Smile,
-      prefix: 'Trên ',
-      target: qlt001?.gia_tri ?? 80,
-      decimals: 0,
-      suffix: '%',
-      unitLabel: '',
-    },
-  ].filter((item) => Boolean(item.rec));
-
   return (
     <section
       id="top"
-      className="pt-10 pb-14 md:pt-14 md:pb-20 border-b border-[#C9D9E8] bg-gradient-to-b from-[#DCEAF7] via-[#EBF3FA] to-[#F1F6FB]"
+      className="pt-10 pb-12 md:pt-14 md:pb-16 border-b border-[#C9D9E8] bg-gradient-to-b from-[#DCEAF7] via-[#EBF3FA] to-[#F1F6FB]"
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-8">
         {/* Asymmetric cover: Headline left + Documentary collage right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Cover headline aligned left */}
           <div className="lg:col-span-5 text-left">
             <h1 className="font-serif text-[34px] sm:text-[42px] xl:text-[50px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#102438]">
               Hệ thống khám bệnh, chữa bệnh Việt Nam 2026
@@ -156,6 +130,7 @@ export function HeroSection({ records }: HeroSectionProps) {
                     alt={photo.alt}
                     loading="eager"
                     decoding="sync"
+                    referrerPolicy="no-referrer"
                     className={`w-full h-full object-cover ${photo.positionClass} transition-transform duration-300 group-hover:scale-[1.03]`}
                   />
                 </button>
@@ -164,47 +139,37 @@ export function HeroSection({ records }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* 4-column headline KPI anchor strip with Count-up */}
-        <div
-          ref={kpiRef}
-          className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#C9D9E8] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#DCE7F2]"
+        {/* 5-chapter editorial navigation rail (zero duplicated KPI numbers) */}
+        <nav
+          aria-label="Mục lục khám phá năm phần"
+          className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border border-[#C9D9E8] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#DCE7F2]"
         >
-          {anchorStats.map((item, idx) => {
-            const Icon = item.Icon;
-            const rec = item.rec!;
-            return (
-              <a
-                key={rec.id}
-                href={item.href}
-                style={{ transitionDelay: `${idx * 85}ms` }}
-                className={`reveal-item ${kpiInView ? 'is-visible' : ''} group block p-6 hover:bg-[#E3EFFA]/55 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E5A9E]`}
-              >
-                <div className="w-9 h-9 mb-4 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E] group-hover:bg-[#0E5A9E] group-hover:text-white transition-colors">
-                  <Icon className="w-4.5 h-4.5" strokeWidth={1.85} aria-hidden="true" />
-                </div>
-                <div className="flex items-baseline gap-1.5 flex-wrap">
-                  <span className="font-serif text-[28px] xl:text-[32px] font-semibold tracking-tight text-[#102438] group-hover:text-[#0E5A9E] transition-colors">
-                    <CountUp
-                      value={item.target}
-                      active={kpiInView}
-                      durationMs={950}
-                      delayMs={idx * 90}
-                      decimals={item.decimals}
-                      prefix={item.prefix}
-                      suffix={item.suffix}
-                    />
+          {CHAPTER_INDEX.map((item) => (
+            <a
+              key={item.order}
+              href={item.href}
+              className="group flex flex-col justify-between p-5 hover:bg-[#E3EFFA]/55 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E5A9E]"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="font-mono text-[11px] font-medium text-[#0E5A9E]">
+                    {item.order}
                   </span>
-                  {item.unitLabel && (
-                    <span className="text-[14px] text-[#334E68]">{item.unitLabel}</span>
-                  )}
+                  <ArrowDownRight
+                    className="w-4 h-4 text-[#526C85] group-hover:text-[#0E5A9E] group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-all"
+                    aria-hidden="true"
+                  />
                 </div>
-                <p className="mt-2 text-[13px] leading-snug text-[#526C85]">
-                  {item.clarifier}
+                <p className="text-[14px] font-semibold text-[#102438] group-hover:text-[#0E5A9E] transition-colors leading-snug">
+                  {item.title}
                 </p>
-              </a>
-            );
-          })}
-        </div>
+              </div>
+              <p className="mt-2 text-[12px] leading-snug text-[#526C85]">
+                {item.desc}
+              </p>
+            </a>
+          ))}
+        </nav>
       </div>
 
       {/* Lightbox preview for cover photos */}
@@ -233,6 +198,9 @@ export function HeroSection({ records }: HeroSectionProps) {
               alt={lightboxPhoto.alt}
               className="w-full max-h-[80vh] object-contain bg-[#F1F6FB]"
             />
+            <p className="px-3 py-2.5 text-[13px] font-serif italic text-[#526C85]">
+              {lightboxPhoto.alt}
+            </p>
           </div>
         </div>
       )}

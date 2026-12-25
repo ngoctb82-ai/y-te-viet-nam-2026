@@ -52,15 +52,15 @@
     },
     {
       "id": "SYS-005",
-      "ten_chi_so": "Lượt khám, chữa bệnh bảo hiểm y tế",
+      "ten_chi_so": "Lượt khám bệnh, chữa bệnh ngoại trú",
       "gia_tri": 200000000.0,
-      "don_vi": "lượt",
-      "mo_ta": "Toàn hệ thống đáp ứng khoảng 200 triệu lượt khám bệnh, chữa bệnh bảo hiểm y tế.",
-      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 47-50",
+      "don_vi": "lượt trở lên",
+      "mo_ta": "Toàn hệ thống đáp ứng trên 200 triệu lượt khám bệnh, chữa bệnh ngoại trú.",
+      "nguon": "Cập nhật do ban biên tập cung cấp",
       "loai_bieu_do": "KPI lớn",
-      "noi_dung_tuong_tac": "Chú giải: đây là lượt dịch vụ, không đồng nghĩa 200 triệu người khác nhau.",
-      "ghi_chu_gioi_han": "Giá trị xấp xỉ; không có số liệu năm trước để so sánh.",
-      "loai_gia_tri": "approx"
+      "noi_dung_tuong_tac": "Chú giải: đây là lượt dịch vụ ngoại trú, không đồng nghĩa 200 triệu người khác nhau.",
+      "ghi_chu_gioi_han": "Cụm “trên 200 triệu lượt khám bệnh, chữa bệnh ngoại trú” là cập nhật do ban biên tập cung cấp, cần gắn nguồn riêng khi xuất bản.",
+      "loai_gia_tri": "gt"
     },
     {
       "id": "SYS-006",
@@ -68,46 +68,82 @@
       "gia_tri": 20000000.0,
       "don_vi": "lượt trở lên",
       "mo_ta": "Toàn hệ thống đáp ứng trên 20 triệu lượt điều trị nội trú.",
-      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 47-50",
+      "nguon": "Cục Quản lý Khám, chữa bệnh",
       "loai_bieu_do": "KPI lớn",
-      "noi_dung_tuong_tac": "Đặt cạnh lượt khám chữa bệnh BHYT để thể hiện quy mô hoạt động.",
+      "noi_dung_tuong_tac": "Đặt cạnh lượt khám ngoại trú để thể hiện quy mô hoạt động.",
       "ghi_chu_gioi_han": "Giá trị tối thiểu được nêu là trên 20 triệu; không chuyển thành con số chính xác.",
       "loai_gia_tri": "gt"
     },
     {
       "id": "ACC-001",
       "ten_chi_so": "Người được khám sức khỏe định kỳ, sàng lọc",
-      "gia_tri": 89300000.0,
+      "gia_tri": 90000000.0,
       "don_vi": "người",
-      "mo_ta": "Khoảng 89,3 triệu người dân được khám sức khỏe định kỳ, sàng lọc.",
-      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 59-63",
+      "mo_ta": "Khoảng 90 triệu người dân được khám sức khỏe định kỳ, sàng lọc.",
+      "nguon": "Cục Quản lý Khám, chữa bệnh",
       "loai_bieu_do": "KPI lớn",
       "noi_dung_tuong_tac": "Nhấn mạnh quy mô triển khai khám sức khỏe, sàng lọc trên diện rộng.",
-      "ghi_chu_gioi_han": "Không có phân tổ tuổi, địa phương, loại hình khám hoặc số người được phát hiện bệnh.",
+      "ghi_chu_gioi_han": "Đơn vị tính là NGƯỜI, không phải lượt. Không tự đổi đơn vị thành lượt nếu chưa có nguồn xác nhận.",
       "loai_gia_tri": "approx"
     },
     {
       "id": "ACC-002",
       "ten_chi_so": "Tỷ lệ dân số được khám sức khỏe định kỳ, sàng lọc",
-      "gia_tri": 87.0,
+      "gia_tri": 90.0,
       "don_vi": "%",
-      "mo_ta": "Tỷ lệ được báo cáo là khoảng 87% dân số.",
-      "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 59-63",
-      "loai_bieu_do": "Progress bar / gauge",
-      "noi_dung_tuong_tac": "Hiển thị 87% trên thang 100%; ghi rõ số liệu khoảng.",
+      "mo_ta": "Tương đương khoảng 90% dân số.",
+      "nguon": "Cục Quản lý Khám, chữa bệnh",
+      "loai_bieu_do": "Progress bar / vòng tròn tỷ lệ",
+      "noi_dung_tuong_tac": "Hiển thị 90% trên thang 100%; ghi rõ số liệu khoảng.",
       "ghi_chu_gioi_han": "Không tự tính ngược quy mô dân số; tài liệu không nêu mẫu số cụ thể.",
       "loai_gia_tri": "approx"
     },
     {
+      "id": "STD-001",
+      "ten_chi_so": "Tiêu chuẩn chất lượng nâng cao đối với bệnh viện (QĐ 3757/QĐ-BYT)",
+      "gia_tri": 2026.0,
+      "don_vi": "tiêu chí",
+      "mo_ta": "Bộ Y tế ban hành Tiêu chuẩn chất lượng nâng cao đối với bệnh viện theo Quyết định số 3757/QĐ-BYT, gồm 03 phần, 08 chương, 112 tiêu chuẩn và 2.026 tiêu chí đánh giá.",
+      "nguon": "Quyết định số 3757/QĐ-BYT - Bộ Y tế",
+      "loai_bieu_do": "Sơ đồ phân tầng",
+      "noi_dung_tuong_tac": "Chọn từng lớp 03 phần → 08 chương → 112 tiêu chuẩn → 2.026 tiêu chí để xem giải thích cấu trúc.",
+      "ghi_chu_gioi_han": "Chưa có dữ liệu chi tiết tên từng phần, chương hoặc tiêu chí; không tự suy diễn bổ sung.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "TECH-006",
+      "ten_chi_so": "Quy trình kỹ thuật được ban hành",
+      "gia_tri": 6000.0,
+      "don_vi": "quy trình kỹ thuật",
+      "mo_ta": "Ban hành hơn 6.000 quy trình kỹ thuật, làm cơ sở xây dựng định mức kinh tế - kỹ thuật và giá dịch vụ khám bệnh, chữa bệnh.",
+      "nguon": "Cục Quản lý Khám, chữa bệnh năm 2026",
+      "loai_bieu_do": "KPI lớn",
+      "noi_dung_tuong_tac": "Điểm nhấn chuẩn hóa chuyên môn và xây dựng định mức, giá dịch vụ.",
+      "ghi_chu_gioi_han": "Ngưỡng tối thiểu được nêu là hơn 6.000 quy trình kỹ thuật.",
+      "loai_gia_tri": "gt"
+    },
+    {
       "id": "TECH-001",
-      "ten_chi_so": "Bệnh viện, viện trực thuộc Bộ tham gia chỉ đạo chuyên môn",
+      "ten_chi_so": "Bệnh viện, viện trực thuộc Bộ tham gia chỉ đạo chuyên môn (tổng quan)",
       "gia_tri": 40.0,
       "don_vi": "đơn vị",
-      "mo_ta": "40 bệnh viện, viện trực thuộc Bộ tham gia chỉ đạo chuyên môn.",
+      "mo_ta": "40 bệnh viện, viện trực thuộc Bộ tham gia chỉ đạo chuyên môn (số liệu tổng quan theo bài tham luận).",
       "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 51-58",
-      "loai_bieu_do": "KPI / sơ đồ mạng lưới",
-      "noi_dung_tuong_tac": "Tương tác: chọn nhóm đơn vị đầu ngành để xem vai trò đào tạo và chuyển giao.",
-      "ghi_chu_gioi_han": "Không có danh sách tên đơn vị trong tham luận.",
+      "loai_bieu_do": "KPI / phạm vi thống kê",
+      "noi_dung_tuong_tac": "Phân biệt rõ với số 39 đơn vị tại quyết định giao nhiệm vụ năm 2026.",
+      "ghi_chu_gioi_han": "Số liệu tổng quan theo bài tham luận; không thay thế số 39 đơn vị trong quyết định giao nhiệm vụ năm 2026.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "TECH-001B",
+      "ten_chi_so": "Đơn vị theo quyết định giao nhiệm vụ năm 2026",
+      "gia_tri": 39.0,
+      "don_vi": "đơn vị",
+      "mo_ta": "39 đơn vị được nêu trong slide về quyết định giao nhiệm vụ chỉ đạo chuyên môn kỹ thuật năm 2026.",
+      "nguon": "Báo cáo tổng kết năm 2026 về công tác chỉ đạo chuyên môn kỹ thuật",
+      "loai_bieu_do": "KPI / phạm vi thống kê",
+      "noi_dung_tuong_tac": "Chú thích phạm vi: tách biệt với con số tổng quan 40 bệnh viện, viện trong bài tham luận.",
+      "ghi_chu_gioi_han": "Phạm vi riêng theo quyết định giao nhiệm vụ năm 2026; không thay bằng 40.",
       "loai_gia_tri": "exact"
     },
     {
@@ -117,8 +153,8 @@
       "don_vi": "nội dung",
       "mo_ta": "Các bệnh viện, viện tham gia triển khai 158 nội dung đào tạo.",
       "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 51-58",
-      "loai_bieu_do": "KPI / thanh",
-      "noi_dung_tuong_tac": "Hiển thị như một chỉ số hoạt động đào tạo.",
+      "loai_bieu_do": "KPI / thẻ tương tác",
+      "noi_dung_tuong_tac": "Hiển thị như một chỉ số hoạt động đào tạo chuyên môn.",
       "ghi_chu_gioi_han": "Không có phân loại nội dung, số học viên hoặc kết quả sau đào tạo.",
       "loai_gia_tri": "exact"
     },
@@ -129,9 +165,57 @@
       "don_vi": "gói kỹ thuật",
       "mo_ta": "Các bệnh viện, viện tham gia chuyển giao 160 gói kỹ thuật.",
       "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 51-58",
-      "loai_bieu_do": "KPI / sơ đồ luồng",
-      "noi_dung_tuong_tac": "Tương tác: mở nội dung về chuyển giao từ bệnh viện đầu ngành đến tuyến dưới.",
+      "loai_bieu_do": "KPI / thẻ tương tác",
+      "noi_dung_tuong_tac": "Mở chú giải về chuyển giao kỹ thuật từ đơn vị chỉ đạo đến cơ sở tiếp nhận.",
       "ghi_chu_gioi_han": "Không có danh mục kỹ thuật, cơ sở nhận chuyển giao, tỷ lệ duy trì hay số kỹ thuật thực hiện độc lập.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "TECH-004",
+      "ten_chi_so": "Lượt cán bộ cử đi luân phiên hỗ trợ, chuyển giao kỹ thuật",
+      "gia_tri": 1356.0,
+      "don_vi": "lượt cán bộ",
+      "mo_ta": "1.356 lượt cán bộ được cử đi luân phiên hỗ trợ, chuyển giao kỹ thuật cho cơ sở tiếp nhận.",
+      "nguon": "Báo cáo tổng kết năm 2026 về công tác chỉ đạo chuyên môn kỹ thuật",
+      "loai_bieu_do": "KPI / thẻ tương tác",
+      "noi_dung_tuong_tac": "Nhấn mạnh đây là đơn vị lượt cán bộ, không đồng nhất với số người duy nhất.",
+      "ghi_chu_gioi_han": "Tính theo lượt cử đi; chưa có phân tổ theo chuyên khoa hoặc địa phương.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "TECH-005",
+      "ten_chi_so": "Đợt luân phiên, chuyển giao kỹ thuật",
+      "gia_tri": 514.0,
+      "don_vi": "đợt",
+      "mo_ta": "514 đợt luân phiên, chuyển giao kỹ thuật được tổ chức trong năm 2026.",
+      "nguon": "Báo cáo tổng kết năm 2026 về công tác chỉ đạo chuyên môn kỹ thuật",
+      "loai_bieu_do": "KPI / thẻ tương tác",
+      "noi_dung_tuong_tac": "Hiển thị cùng số lượt cán bộ để thể hiện quy mô triển khai thực địa.",
+      "ghi_chu_gioi_han": "Tính theo số đợt tổ chức; không suy diễn số cơ sở tiếp nhận duy nhất.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "NET-001",
+      "ten_chi_so": "Nhóm chuyên khoa, lĩnh vực chuyên môn (QĐ 3919/QĐ-BYT)",
+      "gia_tri": 34.0,
+      "don_vi": "nhóm chuyên khoa",
+      "mo_ta": "Quyết định số 3919/QĐ-BYT ngày 14/12/2026 phân công 34 nhóm chuyên khoa, lĩnh vực chuyên môn.",
+      "nguon": "Quyết định số 3919/QĐ-BYT ngày 14/12/2026 - Bộ Y tế",
+      "loai_bieu_do": "Bản đồ tương tác",
+      "noi_dung_tuong_tac": "Khám phá vai trò đơn vị chỉ đạo và đơn vị tiếp nhận trong mạng lưới.",
+      "ghi_chu_gioi_han": "Chưa có phụ lục chi tiết danh sách tên 34 nhóm chuyên khoa và phân công từng bệnh viện.",
+      "loai_gia_tri": "exact"
+    },
+    {
+      "id": "NET-002",
+      "ten_chi_so": "Tỉnh, thành phố phạm vi phân công (QĐ 3919/QĐ-BYT)",
+      "gia_tri": 34.0,
+      "don_vi": "tỉnh, thành phố",
+      "mo_ta": "Phạm vi phân công mạng lưới chỉ đạo chuyên môn kỹ thuật bao phủ 34 tỉnh, thành phố.",
+      "nguon": "Quyết định số 3919/QĐ-BYT ngày 14/12/2026 - Bộ Y tế",
+      "loai_bieu_do": "Bản đồ tương tác",
+      "noi_dung_tuong_tac": "Chọn vùng miền hoặc vai trò để xem nguyên tắc phối hợp theo QĐ 3919/QĐ-BYT.",
+      "ghi_chu_gioi_han": "Không tự suy diễn hoặc gắn kết từng bệnh viện cụ thể với từng địa phương khi chưa có phụ lục gốc.",
       "loai_gia_tri": "exact"
     },
     {
@@ -304,10 +388,10 @@
     },
     {
       "id": "GAP-005",
-      "ten_chi_so": "Khó khăn về thuốc, thiết bị, tài chính, mua sắm, đấu thầu và thanh toán BHYT",
+      "ten_chi_so": "Khó khăn về thuốc, thiết bị, tài chính, mua sắm, đấu thầu và thanh toán bảo hiểm y tế",
       "gia_tri": NaN,
       "don_vi": "nhóm vấn đề",
-      "mo_ta": "Tham luận liệt kê các khó khăn về thuốc, thiết bị y tế, cơ chế tài chính, mua sắm, đấu thầu và thanh toán BHYT.",
+      "mo_ta": "Tham luận liệt kê các khó khăn về thuốc, thiết bị y tế, cơ chế tài chính, mua sắm, đấu thầu và thanh toán bảo hiểm y tế.",
       "nguon": "Tham luận Cục Quản lý Khám, chữa bệnh năm 2026, trang 2, dòng 75-84",
       "loai_bieu_do": "Thẻ vấn đề / nhóm chủ đề",
       "noi_dung_tuong_tac": "Chọn từng nhóm để liên kết với nhiệm vụ tháo gỡ điểm nghẽn và bảo đảm quyền lợi người bệnh.",
@@ -319,20 +403,20 @@
     {
       "thu_tu": "01",
       "phan": "Quy mô hệ thống",
-      "noi_dung_du_lieu": "50.000 cơ sở; khoảng 1.600 bệnh viện; 200 triệu lượt khám chữa bệnh BHYT; trên 20 triệu lượt nội trú.",
-      "goi_y_trinh_bay": "KPI, cơ cấu công/tư, chú giải lượt ≠ người."
+      "noi_dung_du_lieu": "Khoảng 50.000 cơ sở; khoảng 1.600 bệnh viện; trên 200 triệu lượt khám bệnh, chữa bệnh ngoại trú; trên 20 triệu lượt điều trị nội trú.",
+      "goi_y_trinh_bay": "KPI lớn, cơ cấu công/tư, tách biệt rõ đơn vị lượt với người."
     },
     {
       "thu_tu": "02",
-      "phan": "Tiếp cận chăm sóc sức khỏe",
-      "noi_dung_du_lieu": "89,3 triệu người được khám sức khỏe, sàng lọc; khoảng 87% dân số.",
-      "goi_y_trinh_bay": "KPI lớn, progress bar 87%; nêu khoảng trống theo dõi sau sàng lọc."
+      "phan": "Tiếp cận dịch vụ",
+      "noi_dung_du_lieu": "Khoảng 90 triệu người được khám sức khỏe định kỳ, sàng lọc; khoảng 90% dân số.",
+      "goi_y_trinh_bay": "KPI lớn, vòng tròn tỷ lệ và progress bar 90%."
     },
     {
       "thu_tu": "03",
-      "phan": "Năng lực chuyên môn",
-      "noi_dung_du_lieu": "40 bệnh viện/viện; 158 nội dung đào tạo; 160 gói kỹ thuật chuyển giao.",
-      "goi_y_trinh_bay": "Ba KPI và sơ đồ chuyển giao; không suy diễn hiệu quả duy trì."
+      "phan": "Chỉ đạo chuyên môn kỹ thuật",
+      "noi_dung_du_lieu": "Quyết định 3757/QĐ-BYT (03 phần, 08 chương, 112 tiêu chuẩn, 2.026 tiêu chí); hơn 6.000 quy trình kỹ thuật; 40 đơn vị tổng quan / 39 đơn vị theo quyết định giao nhiệm vụ; 158 nội dung đào tạo; 160 gói kỹ thuật; 1.356 lượt cán bộ; 514 đợt luân phiên; mạng lưới Quyết định 3919/QĐ-BYT (34 nhóm chuyên khoa, 34 tỉnh, thành phố).",
+      "goi_y_trinh_bay": "Cấu trúc phân tầng, điểm nhấn chuẩn hóa, thẻ tương tác hoạt động và bản đồ mạng lưới."
     },
     {
       "thu_tu": "04",
@@ -351,7 +435,7 @@
     {
       "id": "2027-01",
       "nhiem_vu_2027": "Hoàn thiện thể chế, chính sách, tháo gỡ điểm nghẽn",
-      "mo_ta": "Rà soát quy định về khám chữa bệnh, BHYT, tài chính, mua sắm, đấu thầu; phân cấp, phân quyền gắn trách nhiệm.",
+      "mo_ta": "Rà soát quy định về khám chữa bệnh, bảo hiểm y tế, tài chính, mua sắm, đấu thầu; phân cấp, phân quyền gắn trách nhiệm.",
       "nguon": "Trang 3, dòng 93-100"
     },
     {
@@ -381,18 +465,18 @@
     {
       "id": "2027-06",
       "nhiem_vu_2027": "Tăng cường kiểm tra, giám sát và bảo đảm quyền lợi người bệnh",
-      "mo_ta": "Tháo gỡ vướng mắc BHYT; bảo đảm quyền lợi người bệnh, sử dụng quỹ hiệu quả và điều kiện hoạt động của cơ sở y tế.",
+      "mo_ta": "Tháo gỡ vướng mắc bảo hiểm y tế; bảo đảm quyền lợi người bệnh, sử dụng quỹ hiệu quả và điều kiện hoạt động của cơ sở y tế.",
       "nguon": "Trang 4, dòng 139-148"
     }
   ],
   "data_quality_notes": [
     {
       "hang_muc": "Phạm vi nguồn",
-      "quy_tac_su_dung": "Chỉ sử dụng số liệu trong tham luận “Nâng cao chất lượng, hiệu quả hoạt động của hệ thống khám bệnh, chữa bệnh” của TS.BS Hà Anh Đức, Cục trưởng Cục Quản lý Khám, chữa bệnh."
+      "quy_tac_su_dung": "Sử dụng số liệu từ tham luận “Nâng cao chất lượng, hiệu quả hoạt động của hệ thống khám bệnh, chữa bệnh” của TS.BS Hà Anh Đức (Cục trưởng Cục Quản lý Khám, chữa bệnh), tài liệu bổ sung “Tổng kết năm 2026 về công tác chỉ đạo chuyên môn kỹ thuật” (22/12/2026) và cập nhật biên tập cho chỉ số lượt khám ngoại trú."
     },
     {
       "hang_muc": "Mốc thời gian",
-      "quy_tac_su_dung": "Tham luận tổng kết kết quả năm 2026 và nêu nhiệm vụ năm 2027; một số chỉ số không ghi ngày chốt cụ thể."
+      "quy_tac_su_dung": "Phân biệt rõ số liệu năm 2026, so sánh cùng nhóm đơn vị 2025–2026, lũy kế giai đoạn 2020–2025, mục tiêu Đề án bệnh viện vệ tinh 2026–2030 và nhiệm vụ năm 2027."
     },
     {
       "hang_muc": "Số liệu xấp xỉ",
@@ -400,7 +484,7 @@
     },
     {
       "hang_muc": "Lượt và người",
-      "quy_tac_su_dung": "200 triệu là lượt khám chữa bệnh BHYT, không phải 200 triệu người duy nhất."
+      "quy_tac_su_dung": "Trên 200 triệu là lượt khám bệnh, chữa bệnh ngoại trú, không phải số người duy nhất; khoảng 90 triệu người được khám sức khỏe định kỳ, khám sàng lọc là chỉ số tính theo người, không phải lượt và không cộng gộp vào lượt khám ngoại trú."
     },
     {
       "hang_muc": "Bệnh án điện tử",
@@ -416,15 +500,23 @@
     },
     {
       "hang_muc": "Khám sức khỏe",
-      "quy_tac_su_dung": "89,3 triệu người và khoảng 87% dân số; không có dữ liệu phát hiện bệnh, chuyển tuyến, quản lý sau sàng lọc."
+      "quy_tac_su_dung": "Thống nhất ghi khoảng 90 triệu người (tương đương khoảng 90% dân số), tách biệt với chỉ số lượt khám ngoại trú."
     },
     {
       "hang_muc": "Kỹ thuật chuyển giao",
-      "quy_tac_su_dung": "Có 160 gói kỹ thuật được chuyển giao; không có dữ liệu về số nơi duy trì độc lập hoặc kết quả điều trị."
+      "quy_tac_su_dung": "Có 160 gói kỹ thuật, 158 nội dung đào tạo, 1.356 lượt cán bộ luân phiên và 514 đợt luân phiên; không biến lượt cán bộ thành số người duy nhất và không suy diễn tỷ lệ duy trì độc lập."
+    },
+    {
+      "hang_muc": "Phân biệt 40, 39 và 36/39 đơn vị",
+      "quy_tac_su_dung": "40 bệnh viện, viện trực thuộc Bộ là số liệu tổng quan; 39 đơn vị là phạm vi giao nhiệm vụ theo QĐ 2709/QĐ-BYT (25/8/2025); 36/39 đơn vị (92,3%) đã gửi báo cáo tính đến 18/12/2026. Phân biệt rõ phạm vi, không thay thế lẫn nhau."
+    },
+    {
+      "hang_muc": "Quyết định 3757/QĐ-BYT & Quyết định 3919/QĐ-BYT",
+      "quy_tac_su_dung": "Chỉ hiển thị cấu trúc 03 phần, 08 chương, 112 tiêu chuẩn, 2.026 tiêu chí và phạm vi 34 nhóm chuyên khoa, 34 tỉnh, thành phố cùng các cặp phân công được nêu rõ trong tài liệu nguồn. Không tự tạo tên phần/chương/tiêu chí hoặc gán bệnh viện ngoài danh sách đã xác nhận."
     },
     {
       "hang_muc": "So sánh theo thời gian",
-      "quy_tac_su_dung": "Không có chuỗi dữ liệu 2025-2026 trong tham luận; không tự tạo mức tăng/giảm."
+      "quy_tac_su_dung": "Các so sánh 2025–2026 trong tài liệu bổ sung chỉ áp dụng trên đúng nhóm đơn vị có báo cáo cả hai năm (n = 23–32 đơn vị tùy chỉ tiêu); các chỉ tiêu còn lại không tự suy diễn mức tăng/giảm."
     },
     {
       "hang_muc": "Cơ cấu công/tư",

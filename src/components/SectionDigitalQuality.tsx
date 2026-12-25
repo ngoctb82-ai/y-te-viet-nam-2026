@@ -18,6 +18,7 @@ import {
 } from '../utils/dataset';
 import { useInViewOnce } from '../hooks/useDataMotion';
 import { CountUp } from './CountUp';
+import { InfoTooltip } from './InfoTooltip';
 
 interface SectionDigitalQualityProps {
   records: DataRecord[];
@@ -70,7 +71,7 @@ export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
           </h2>
         </div>
 
-        {/* Three independent Digital KPI cards with Count-up */}
+        {/* Three independent Digital KPI cards with Count-up and tooltips */}
         <div
           ref={kpiRef}
           className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-10"
@@ -84,8 +85,16 @@ export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
                 style={{ transitionDelay: `${idx * 110}ms` }}
                 className={`reveal-item ${kpiInView ? 'is-visible' : ''} flex flex-col h-full text-left p-6 bg-white border border-[#C9D9E8]`}
               >
-                <div className="w-10 h-10 mb-4 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E]">
-                  <Icon className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="w-10 h-10 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E]">
+                    <Icon className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
+                  </div>
+                  <InfoTooltip
+                    align="right"
+                    label={`Ghi chú thống kê ${rec.ten_chi_so}`}
+                    content={rec.ghi_chu_gioi_han}
+                    source={rec.nguon}
+                  />
                 </div>
                 <div className="flex items-baseline gap-2 flex-wrap">
                   <span className="font-serif text-[34px] font-semibold text-[#102438] leading-none">
@@ -98,30 +107,35 @@ export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
                   </span>
                   <span className="text-[14px] text-[#334E68]">{fmt.unitLabel}</span>
                 </div>
-                <h3 className="mt-3 mb-4 text-[15px] font-semibold text-[#102438] leading-snug">
+                <h3 className="mt-3 text-[15px] font-semibold text-[#102438] leading-snug">
                   {rec.ten_chi_so}
                 </h3>
-                <p className="mt-auto pt-3 border-t border-[#DCE7F2] text-[13px] leading-relaxed text-[#526C85]">
-                  {rec.mo_ta}
-                </p>
               </div>
             );
           })}
         </div>
 
-        {/* Quality & Satisfaction — Animated count-up + open-ended threshold bar */}
+        {/* Quality & Satisfaction — single primary KPI location on page */}
         <div
           ref={qltRef}
           className={`reveal-item ${qltInView ? 'is-visible' : ''} bg-white border border-[#C9D9E8] p-6 md:p-8 mb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center`}
         >
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E] shrink-0">
-                <Smile className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E] shrink-0">
+                  <Smile className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
+                </div>
+                <h3 className="font-serif text-[24px] font-semibold text-[#102438] leading-tight">
+                  Tỷ lệ hài lòng của người bệnh
+                </h3>
               </div>
-              <h3 className="font-serif text-[24px] font-semibold text-[#102438] leading-tight">
-                Tỷ lệ hài lòng của người bệnh
-              </h3>
+              <InfoTooltip
+                align="right"
+                label="Lưu ý tỷ lệ hài lòng người bệnh"
+                content={qlt001?.ghi_chu_gioi_han ?? 'Chỉ nêu ngưỡng trên 80%; thiếu cỡ mẫu và kỳ khảo sát.'}
+                source={qlt001?.nguon}
+              />
             </div>
             <div className="mt-3 flex items-baseline gap-2.5 flex-wrap">
               <span className="font-serif text-[44px] font-semibold text-[#0E5A9E] leading-none">
@@ -176,13 +190,15 @@ export function SectionDigitalQuality({ records }: SectionDigitalQualityProps) {
           ref={polRef}
           className={`reveal-item ${polInView ? 'is-visible' : ''} bg-white border border-[#C9D9E8] p-6 md:p-8`}
         >
-          <div className="pb-5 border-b border-[#DCE7F2]">
-            <p className="text-[12px] text-[#526C85] mb-1">
-              Kết quả hoàn thiện thể chế năm 2026
-            </p>
-            <h3 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#102438]">
-              Văn bản quy phạm pháp luật và đề án tham mưu
-            </h3>
+          <div className="pb-5 border-b border-[#DCE7F2] flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+            <div>
+              <p className="text-[12px] text-[#526C85] mb-1">
+                Kết quả hoàn thiện thể chế năm 2026
+              </p>
+              <h3 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#102438]">
+                Văn bản quy phạm pháp luật và đề án tham mưu
+              </h3>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#DCE7F2]">

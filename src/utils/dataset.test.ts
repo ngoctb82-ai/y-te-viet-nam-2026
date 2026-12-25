@@ -12,7 +12,18 @@ import {
   getLinkedTasksForGap,
   getLinkedGapsForTask,
   findRecord,
+  ADVANCED_STANDARD_TIERS,
 } from './dataset';
+import {
+  ASSIGNMENT_CASES,
+  BACH_MAI_CASE_2026,
+  RESULTS_2020_2025,
+  SATELLITE_TARGETS_2030,
+  TASKS_2027_CMKT,
+  TASK_SCOPE_2026,
+  TELEHEALTH_2025_2026,
+  TRANSFER_2025_2026,
+} from '../data/supplementaryData';
 
 const rawJsonPath = path.resolve(
   process.cwd(),
@@ -32,10 +43,10 @@ test('sanitizeJsonWithNaN converts bare NaN tokens without mutating quoted text'
 test('parseHealthcareDataset parses the complete source JSON faithfully', () => {
   const dataset = parseHealthcareDataset(rawJsonText);
   assert.equal(dataset.title, 'Hệ thống khám bệnh, chữa bệnh Việt Nam năm 2026');
-  assert.equal(dataset.data.length, 26);
+  assert.equal(dataset.data.length, 33);
   assert.equal(dataset.interactive_sections.length, 5);
   assert.equal(dataset.tasks_2027.length, 6);
-  assert.equal(dataset.data_quality_notes.length, 12);
+  assert.equal(dataset.data_quality_notes.length, 14);
 
   const pol006 = findRecord(dataset.data, 'POL-006');
   assert.ok(pol006);
@@ -56,18 +67,37 @@ test('formatRecordDisplayValue preserves approx, gt, exact, status, and qualitat
   assert.equal(formatRecordDisplayValue(sys001).headline, 'Khoảng 50.000');
 
   const sys005 = findRecord(dataset.data, 'SYS-005')!;
-  assert.equal(formatRecordDisplayValue(sys005).headline, 'Khoảng 200 triệu');
+  assert.equal(formatRecordDisplayValue(sys005).headline, 'Trên 200 triệu');
   assert.equal(formatRecordDisplayValue(sys005).unitLabel, 'lượt');
+  assert.ok(!sys005.ten_chi_so.includes('BHYT'));
 
   const sys006 = findRecord(dataset.data, 'SYS-006')!;
   assert.equal(formatRecordDisplayValue(sys006).headline, 'Trên 20 triệu');
 
+  assert.equal(findRecord(dataset.data, 'SYS-007'), undefined);
+
   const acc001 = findRecord(dataset.data, 'ACC-001')!;
-  assert.equal(formatRecordDisplayValue(acc001).headline, 'Khoảng 89,3 triệu');
+  assert.equal(formatRecordDisplayValue(acc001).headline, 'Khoảng 90 triệu');
   assert.equal(formatRecordDisplayValue(acc001).unitLabel, 'người');
+  assert.ok(!acc001.mo_ta.includes('89,3'));
 
   const acc002 = findRecord(dataset.data, 'ACC-002')!;
-  assert.equal(formatRecordDisplayValue(acc002).headline, 'Khoảng 87%');
+  assert.equal(formatRecordDisplayValue(acc002).headline, 'Khoảng 90%');
+
+  const tech001 = findRecord(dataset.data, 'TECH-001')!;
+  assert.equal(tech001.gia_tri, 40);
+
+  const tech001b = findRecord(dataset.data, 'TECH-001B')!;
+  assert.equal(tech001b.gia_tri, 39);
+
+  const tech004 = findRecord(dataset.data, 'TECH-004')!;
+  assert.equal(formatRecordDisplayValue(tech004).headline, '1.356');
+
+  const tech005 = findRecord(dataset.data, 'TECH-005')!;
+  assert.equal(formatRecordDisplayValue(tech005).headline, '514');
+
+  const tech006 = findRecord(dataset.data, 'TECH-006')!;
+  assert.equal(formatRecordDisplayValue(tech006).headline, 'Trên 6.000');
 
   const qlt001 = findRecord(dataset.data, 'QLT-001')!;
   assert.equal(formatRecordDisplayValue(qlt001).headline, 'Trên 80%');
@@ -120,4 +150,28 @@ test('GAP_TASK_RELATIONS reference only valid gap and 2027 task IDs', () => {
   assert.deepEqual(getLinkedTasksForGap('GAP-005'), ['2027-01', '2027-06']);
   assert.ok(getLinkedGapsForTask('2027-03').includes('GAP-002'));
   assert.ok(getLinkedGapsForTask('2027-03').includes('GAP-001'));
+});
+
+test('ADVANCED_STANDARD_TIERS matches Decision 3757/QĐ-BYT counts exactly', () => {
+  assert.deepEqual(
+    ADVANCED_STANDARD_TIERS.map((t) => t.count),
+    [3, 8, 112, 2026]
+  );
+});
+
+test('supplementary data keeps distinct scopes, cohorts, and timeframes', () => {
+  assert.equal(TASK_SCOPE_2026.overviewUnits, 40);
+  assert.equal(TASK_SCOPE_2026.assignedUnits, 39);
+  assert.equal(TASK_SCOPE_2026.reportedUnits, 36);
+  assert.equal(TASK_SCOPE_2026.reportedPct, 92.3);
+  assert.equal(ASSIGNMENT_CASES.length, 5);
+  assert.equal(TELEHEALTH_2025_2026.length, 5);
+  assert.equal(TRANSFER_2025_2026.length, 5);
+  assert.equal(RESULTS_2020_2025.length, 10);
+  assert.equal(SATELLITE_TARGETS_2030.length, 7);
+  assert.equal(TASKS_2027_CMKT.length, 7);
+  assert.equal(
+    BACH_MAI_CASE_2026.traineesSpecialized + BACH_MAI_CASE_2026.traineesBasic,
+    BACH_MAI_CASE_2026.traineesTotal
+  );
 });

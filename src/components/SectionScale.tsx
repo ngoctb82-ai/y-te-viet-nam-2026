@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BedDouble, Building2, FileCheck2, Hospital } from 'lucide-react';
+import { BedDouble, Building2, Hospital, Stethoscope } from 'lucide-react';
 import {
   DataRecord,
   computeHospitalShare,
@@ -8,6 +8,7 @@ import {
 } from '../utils/dataset';
 import { useInViewOnce } from '../hooks/useDataMotion';
 import { CountUp } from './CountUp';
+import { InfoTooltip } from './InfoTooltip';
 
 interface SectionScaleProps {
   records: DataRecord[];
@@ -36,7 +37,6 @@ export function SectionScale({ records }: SectionScaleProps) {
         ? sys004
         : sys002;
 
-  // SVG Donut geometry (strictly for the ~1,600 hospital composition base)
   const radius = 68;
   const circumference = 2 * Math.PI * radius;
   const publicStroke = (share.publicShareApproxPct / 100) * circumference;
@@ -70,20 +70,27 @@ export function SectionScale({ records }: SectionScaleProps) {
         {/* Sub-module A: Cơ sở vs Bệnh viện & Cơ cấu công lập / tư nhân */}
         <div
           ref={networkRef}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mb-14"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mb-12"
         >
           {/* Left: Scale distinction (~50,000 facilities vs ~1,600 hospitals) */}
           <div
             style={{ transitionDelay: '0ms' }}
             className={`reveal-item ${networkInView ? 'is-visible' : ''} lg:col-span-5 bg-white border border-[#C9D9E8] p-6 md:p-8 flex flex-col justify-center`}
           >
-            <div className="p-5 bg-[#E4EEF7]/65 border border-[#C9D9E8]">
-              <div className="flex items-center gap-2 text-[13px] font-medium text-[#334E68]">
-                <Building2 className="w-4 h-4 text-[#0E5A9E] shrink-0" aria-hidden="true" />
-                <span>Tổng số cơ sở khám, chữa bệnh</span>
+            <div className="pb-6 border-b border-[#DCE7F2]">
+              <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-[#334E68]">
+                <span className="inline-flex items-center gap-2">
+                  <Building2 className="w-4 h-4 text-[#0E5A9E] shrink-0" aria-hidden="true" />
+                  <span>Tổng số cơ sở khám bệnh, chữa bệnh</span>
+                </span>
+                <InfoTooltip
+                  align="right"
+                  label="Giải thích tổng số cơ sở"
+                  content="Bao gồm bệnh viện, phòng khám, trạm y tế và các cơ sở khám, chữa bệnh được cấp phép. Không đồng nhất với số lượng bệnh viện."
+                />
               </div>
-              <div className="mt-2 flex items-baseline gap-2 flex-wrap">
-                <span className="font-serif text-[32px] font-semibold text-[#102438]">
+              <div className="mt-2.5 flex items-baseline gap-2 flex-wrap">
+                <span className="font-serif text-[36px] sm:text-[40px] font-semibold text-[#102438] leading-none">
                   <CountUp
                     value={sys001?.gia_tri ?? 50000}
                     active={networkInView}
@@ -91,26 +98,33 @@ export function SectionScale({ records }: SectionScaleProps) {
                     prefix="Khoảng "
                   />
                 </span>
-                <span className="text-[14px] text-[#334E68]">cơ sở</span>
+                <span className="text-[15px] text-[#334E68]">cơ sở</span>
               </div>
+            </div>
 
-              <div className="mt-4 p-4 bg-white border border-[#0E5A9E]/35">
-                <div className="flex items-center gap-2 text-[13px] font-medium text-[#0E5A9E]">
+            <div className="pt-6">
+              <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-[#0E5A9E]">
+                <span className="inline-flex items-center gap-2">
                   <Hospital className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Trong đó có số bệnh viện</span>
-                </div>
-                <div className="mt-1.5 flex items-baseline gap-2 flex-wrap">
-                  <span className="font-serif text-[26px] font-semibold text-[#0E5A9E]">
-                    <CountUp
-                      value={sys002?.gia_tri ?? 1600}
-                      active={networkInView}
-                      durationMs={900}
-                      delayMs={180}
-                      prefix="Khoảng "
-                    />
-                  </span>
-                  <span className="text-[14px] text-[#334E68]">bệnh viện</span>
-                </div>
+                </span>
+                <InfoTooltip
+                  align="right"
+                  label="Giải thích số bệnh viện"
+                  content="Khoảng 1.600 bệnh viện nằm trong tổng số khoảng 50.000 cơ sở khám bệnh, chữa bệnh trên cả nước."
+                />
+              </div>
+              <div className="mt-2 flex items-baseline gap-2 flex-wrap">
+                <span className="font-serif text-[30px] font-semibold text-[#0E5A9E] leading-none">
+                  <CountUp
+                    value={sys002?.gia_tri ?? 1600}
+                    active={networkInView}
+                    durationMs={900}
+                    delayMs={180}
+                    prefix="Khoảng "
+                  />
+                </span>
+                <span className="text-[14px] text-[#334E68]">bệnh viện</span>
               </div>
             </div>
           </div>
@@ -121,13 +135,14 @@ export function SectionScale({ records }: SectionScaleProps) {
             className={`reveal-item ${networkInView ? 'is-visible' : ''} lg:col-span-7 bg-white border border-[#C9D9E8] p-6 md:p-8 flex flex-col justify-center`}
           >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-              <div className="flex items-center gap-2.5">
-                <span className="inline-flex items-center justify-center w-8 h-8 bg-[#E3EFFA] text-[#0E5A9E] shrink-0">
-                  <Hospital className="w-4 h-4" aria-hidden="true" />
-                </span>
+              <div className="flex items-center gap-2">
                 <h3 className="text-[18px] font-semibold text-[#102438]">
                   Bệnh viện công lập và tư nhân
                 </h3>
+                <InfoTooltip
+                  label="Lưu ý tỷ trọng bệnh viện công và tư"
+                  content="Tỷ trọng ước tính 75% công lập và 25% tư nhân được tính từ các số liệu xấp xỉ (1.200 và 400 trên khoảng 1.600 bệnh viện), không phải tỷ lệ công bố độc lập."
+                />
               </div>
 
               <div
@@ -160,7 +175,6 @@ export function SectionScale({ records }: SectionScaleProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-              {/* Animated Donut SVG */}
               <div className="md:col-span-5 flex flex-col items-center">
                 <svg
                   viewBox="0 0 180 180"
@@ -231,7 +245,6 @@ export function SectionScale({ records }: SectionScaleProps) {
                   </text>
                 </svg>
 
-                {/* Stacked horizontal bar legend (non-hue-only labels) */}
                 <div className="w-full max-w-[260px] mt-4">
                   <div className="h-3 w-full flex overflow-hidden bg-[#DCE7F2]">
                     <div
@@ -291,7 +304,6 @@ export function SectionScale({ records }: SectionScaleProps) {
                 </div>
               </div>
 
-              {/* Active inspector panel */}
               <div className="md:col-span-7 border-t md:border-t-0 md:border-l border-[#DCE7F2] pt-5 md:pt-0 md:pl-6 flex flex-col justify-center">
                 {activeHospitalRecord && (
                   <>
@@ -324,64 +336,37 @@ export function SectionScale({ records }: SectionScaleProps) {
           </div>
         </div>
 
-        {/* Sub-module B: Service Volume strictly in unit "lượt" */}
+        {/* Sub-module B: Service Volume strictly in unit "lượt" (NO 90M visits here!) */}
         <div
           ref={volumeRef}
           className={`reveal-item ${volumeInView ? 'is-visible' : ''} bg-white border border-[#C9D9E8] p-6 md:p-8`}
         >
-          <div className="pb-6 border-b border-[#DCE7F2]">
+          <div className="pb-5 border-b border-[#DCE7F2] flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
             <h3 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#102438]">
-              Khối lượng phục vụ khám, chữa bệnh năm 2026
+              Khối lượng phục vụ khám bệnh, chữa bệnh năm 2026
             </h3>
+            <span className="text-[12px] text-[#526C85]">Đơn vị tính: lượt dịch vụ</span>
           </div>
 
           <div className="pt-7 space-y-8">
-            {/* Bar 1 */}
+            {/* Bar 1: Trên 200 triệu lượt khám bệnh, chữa bệnh ngoại trú */}
             <div>
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-2.5">
                 <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#102438]">
-                  <FileCheck2 className="w-4 h-4 text-[#0E5A9E] shrink-0" aria-hidden="true" />
+                  <Stethoscope className="w-4 h-4 text-[#0E5A9E] shrink-0" aria-hidden="true" />
                   <span>{sys005?.ten_chi_so}</span>
+                  <InfoTooltip
+                    label="Lưu ý lượt khám ngoại trú"
+                    content="Cụm “trên 200 triệu lượt khám bệnh, chữa bệnh ngoại trú” là cập nhật do ban biên tập cung cấp. Đơn vị là lượt dịch vụ, không đồng nghĩa số người duy nhất."
+                    source={sys005?.nguon}
+                  />
                 </span>
-                <div className="flex items-baseline gap-1.5">
+                <div className="flex items-baseline gap-1.5 shrink-0">
                   <span className="font-serif text-[26px] font-semibold text-[#102438]">
                     <CountUp
                       value={(sys005?.gia_tri ?? 200000000) / 1_000_000}
                       active={volumeInView}
                       durationMs={950}
-                      prefix="Khoảng "
-                      suffix=" triệu"
-                    />
-                  </span>
-                  <span className="text-[14px] text-[#334E68]">lượt</span>
-                </div>
-              </div>
-              <div className="w-full h-8 bg-[#E4EEF7] overflow-hidden relative">
-                <div
-                  className={`bar-grow ${volumeInView ? 'is-visible' : ''} h-full bg-[#0E5A9E] w-full`}
-                  role="img"
-                  aria-label="Khoảng 200 triệu lượt khám, chữa bệnh bảo hiểm y tế"
-                />
-              </div>
-              <p className="mt-2 text-[13px] text-[#526C85] leading-relaxed">
-                {sys005?.mo_ta}
-              </p>
-            </div>
-
-            {/* Bar 2 */}
-            <div>
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-2.5">
-                <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#102438]">
-                  <BedDouble className="w-4 h-4 text-[#1F75B8] shrink-0" aria-hidden="true" />
-                  <span>{sys006?.ten_chi_so}</span>
-                </span>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="font-serif text-[26px] font-semibold text-[#102438]">
-                    <CountUp
-                      value={(sys006?.gia_tri ?? 20000000) / 1_000_000}
-                      active={volumeInView}
-                      durationMs={900}
-                      delayMs={150}
                       prefix="Trên "
                       suffix=" triệu"
                     />
@@ -389,10 +374,56 @@ export function SectionScale({ records }: SectionScaleProps) {
                   <span className="text-[14px] text-[#334E68]">lượt</span>
                 </div>
               </div>
-              <div className="w-full h-8 bg-[#E4EEF7] overflow-hidden">
+              <div className="w-full h-9 bg-[#E4EEF7] overflow-hidden relative flex">
                 <div
                   className={`bar-grow ${volumeInView ? 'is-visible' : ''} h-full flex w-full`}
-                  style={{ transitionDelay: '150ms' }}
+                  role="img"
+                  aria-label="Trên 200 triệu lượt khám bệnh, chữa bệnh ngoại trú"
+                >
+                  <div className="h-full bg-[#0E5A9E]" style={{ width: '92%' }} />
+                  <div
+                    className="h-full hatch-open-ended border-l border-dashed border-[#0E5A9E]/60"
+                    style={{ width: '8%' }}
+                    title="Ngưỡng tối thiểu trên 200 triệu lượt"
+                  />
+                </div>
+              </div>
+              <p className="mt-2 text-[13px] text-[#526C85] leading-relaxed">
+                {sys005?.mo_ta}
+              </p>
+            </div>
+
+            {/* Bar 2: Trên 20 triệu lượt điều trị nội trú */}
+            <div>
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-2.5">
+                <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#102438]">
+                  <BedDouble className="w-4 h-4 text-[#1F75B8] shrink-0" aria-hidden="true" />
+                  <span>{sys006?.ten_chi_so}</span>
+                  <InfoTooltip
+                    label="Giải thích lượt điều trị nội trú"
+                    content="Số liệu tối thiểu được nêu là trên 20 triệu lượt điều trị nội trú; không chuyển thành con số tuyệt đối chính xác."
+                  />
+                </span>
+                <div className="flex items-baseline gap-1.5 shrink-0">
+                  <span className="font-serif text-[26px] font-semibold text-[#102438]">
+                    <CountUp
+                      value={(sys006?.gia_tri ?? 20000000) / 1_000_000}
+                      active={volumeInView}
+                      durationMs={900}
+                      delayMs={140}
+                      prefix="Trên "
+                      suffix=" triệu"
+                    />
+                  </span>
+                  <span className="text-[14px] text-[#334E68]">lượt</span>
+                </div>
+              </div>
+              <div className="w-full h-9 bg-[#E4EEF7] overflow-hidden">
+                <div
+                  className={`bar-grow ${volumeInView ? 'is-visible' : ''} h-full flex w-full`}
+                  style={{ transitionDelay: '140ms' }}
+                  role="img"
+                  aria-label="Trên 20 triệu lượt điều trị nội trú"
                 >
                   <div
                     className="h-full bg-[#1F75B8]"

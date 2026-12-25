@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   AlertCircle,
+  ChevronDown,
   Compass,
   Database,
   HeartHandshake,
@@ -40,28 +41,28 @@ export function SectionBottlenecksTasks({
   const { ref: tasksRef, inView: tasksInView } = useInViewOnce<HTMLDivElement>();
 
   const [selectedGapId, setSelectedGapId] = useState<string | null>(null);
-  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
+  const [expandedTaskId, setExpandedTaskId] = useState<string | null>(null);
 
   const highlightedTaskIds = selectedGapId
     ? new Set(getLinkedTasksForGap(selectedGapId))
-    : selectedTaskId
-      ? new Set([selectedTaskId])
+    : expandedTaskId
+      ? new Set([expandedTaskId])
       : new Set<string>();
 
-  const highlightedGapIds = selectedTaskId
-    ? new Set(getLinkedGapsForTask(selectedTaskId))
+  const highlightedGapIds = expandedTaskId
+    ? new Set(getLinkedGapsForTask(expandedTaskId))
     : selectedGapId
       ? new Set([selectedGapId])
       : new Set<string>();
 
   const handleSelectGap = (gapId: string) => {
-    setSelectedTaskId(null);
+    setExpandedTaskId(null);
     setSelectedGapId((prev) => (prev === gapId ? null : gapId));
   };
 
-  const handleSelectTask = (taskId: string) => {
+  const handleToggleTask = (taskId: string) => {
     setSelectedGapId(null);
-    setSelectedTaskId((prev) => (prev === taskId ? null : taskId));
+    setExpandedTaskId((prev) => (prev === taskId ? null : taskId));
   };
 
   return (
@@ -71,7 +72,6 @@ export function SectionBottlenecksTasks({
       className="py-16 md:py-24 border-b border-[#C9D9E8] bg-[#F1F6FB] scroll-mt-16"
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-8">
-        {/* Clean left-aligned chapter header */}
         <div className="max-w-3xl mb-10 md:mb-12">
           <div className="flex items-center gap-2 text-[12px] text-[#526C85] mb-3">
             <span className="inline-flex items-center justify-center w-6 h-6 bg-[#E3EFFA] text-[#0E5A9E] shrink-0">
@@ -89,7 +89,6 @@ export function SectionBottlenecksTasks({
           </h2>
         </div>
 
-        {/* Two-column interactive linking matrix with staggered scroll reveal */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left column: 5 qualitative bottlenecks */}
           <div ref={gapsRef} className="lg:col-span-5 lg:sticky lg:top-24">
@@ -106,7 +105,7 @@ export function SectionBottlenecksTasks({
               {gapRecords.map((gap, idx) => {
                 const isSelected = selectedGapId === gap.id;
                 const isHighlighted = highlightedGapIds.has(gap.id);
-                const isDimmed = (selectedGapId || selectedTaskId) && !isHighlighted;
+                const isDimmed = (selectedGapId || expandedTaskId) && !isHighlighted;
 
                 return (
                   <div
@@ -141,23 +140,26 @@ export function SectionBottlenecksTasks({
             </div>
           </div>
 
-          {/* Right column: 6 tasks for 2027 */}
+          {/* Right column: 6 expandable 2027 tasks */}
           <div ref={tasksRef} className="lg:col-span-7">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3 mb-4 border-b border-[#0E5A9E]">
               <h3 className="text-[16px] font-semibold text-[#102438]">
                 6 nhiệm vụ trọng tâm năm 2027
               </h3>
               <span className="text-[12px] text-[#0E5A9E] font-medium whitespace-nowrap shrink-0">
-                Định hướng giải quyết
+                Nhấn để mở rộng
               </span>
             </div>
 
             <div className="space-y-3">
               {tasks.map((task, idx) => {
-                const isSelected = selectedTaskId === task.id;
+                const isExpanded = expandedTaskId === task.id;
                 const isHighlighted = highlightedTaskIds.has(task.id);
-                const isDimmed = (selectedGapId || selectedTaskId) && !isHighlighted;
+                const isDimmed = (selectedGapId || expandedTaskId) && !isHighlighted;
                 const Icon = TASK_ICONS[idx % TASK_ICONS.length];
+                const linkedGapNames = getLinkedGapsForTask(task.id)
+                  .map((gapId) => gapRecords.find((g) => g.id === gapId)?.ten_chi_so)
+                  .filter((name): name is string => Boolean(name));
 
                 return (
                   <div
@@ -165,36 +167,68 @@ export function SectionBottlenecksTasks({
                     style={{ transitionDelay: `${idx * 90}ms` }}
                     className={`reveal-item ${tasksInView ? 'is-visible' : ''}`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => handleSelectTask(task.id)}
-                      aria-pressed={isSelected}
-                      className={`w-full text-left p-5 border transition-all cursor-pointer flex items-start gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E5A9E] ${
-                        isSelected
-                          ? 'bg-[#E3EFFA] border-[#0E5A9E]'
+                    <div
+                      className={`border transition-all ${
+                        isExpanded
+                          ? 'bg-[#E3EFFA]/75 border-[#0E5A9E]'
                           : isHighlighted
-                            ? 'bg-[#E3EFFA]/70 border-[#0E5A9E]/75'
+                            ? 'bg-[#E3EFFA]/55 border-[#0E5A9E]/75'
                             : 'bg-white border-[#C9D9E8] hover:border-[#0E5A9E]/65'
                       } ${isDimmed ? 'opacity-50' : 'opacity-100'}`}
                     >
-                      <span
-                        className={`w-9 h-9 inline-flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                          isSelected || isHighlighted
-                            ? 'bg-[#0E5A9E] text-white'
-                            : 'bg-[#E3EFFA] text-[#0E5A9E]'
-                        }`}
+                      <button
+                        type="button"
+                        onClick={() => handleToggleTask(task.id)}
+                        aria-expanded={isExpanded}
+                        className="w-full text-left p-5 cursor-pointer flex items-start gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E5A9E]"
                       >
-                        <Icon className="w-4.5 h-4.5" strokeWidth={1.85} aria-hidden="true" />
-                      </span>
-                      <div>
-                        <h4 className="text-[15px] font-semibold text-[#102438] leading-snug">
-                          {task.nhiem_vu_2027}
-                        </h4>
-                        <p className="mt-1.5 text-[13px] leading-relaxed text-[#334E68]">
-                          {task.mo_ta}
-                        </p>
-                      </div>
-                    </button>
+                        <span
+                          className={`w-9 h-9 inline-flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                            isExpanded || isHighlighted
+                              ? 'bg-[#0E5A9E] text-white'
+                              : 'bg-[#E3EFFA] text-[#0E5A9E]'
+                          }`}
+                        >
+                          <Icon className="w-4.5 h-4.5" strokeWidth={1.85} aria-hidden="true" />
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="text-[15px] font-semibold text-[#102438] leading-snug">
+                            {task.nhiem_vu_2027}
+                          </h4>
+                          <p className="mt-1.5 text-[13px] leading-relaxed text-[#334E68]">
+                            {task.mo_ta}
+                          </p>
+                        </div>
+                        <ChevronDown
+                          className={`w-4.5 h-4.5 text-[#526C85] shrink-0 mt-1 transition-transform duration-200 ${
+                            isExpanded ? 'rotate-180 text-[#0E5A9E]' : ''
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+
+                      {isExpanded && (
+                        <div className="px-5 pb-5 pt-3 border-t border-[#C9D9E8] ml-[52px] space-y-2.5 text-[13px]">
+                          {linkedGapNames.length > 0 && (
+                            <div>
+                              <p className="text-[12px] font-medium text-[#8F3A2E] mb-1">
+                                Điểm nghẽn liên quan:
+                              </p>
+                              <ul className="space-y-1 text-[#334E68]">
+                                {linkedGapNames.map((name) => (
+                                  <li key={name} className="leading-snug">
+                                    · {name}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          <p className="text-[11px] font-mono text-[#526C85]">
+                            Nguồn tham chiếu: {task.nguon}
+                          </p>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 );
               })}

@@ -106,7 +106,7 @@ export function CitationDrawer({
                   : 'text-[#526C85] hover:text-[#102438]'
               }`}
             >
-              12 quy tắc sử dụng
+              {qualityNotes.length} quy tắc sử dụng
             </button>
             <button
               type="button"
