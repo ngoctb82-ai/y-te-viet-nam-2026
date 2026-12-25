@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   AlertCircle,
-  ChevronDown,
   Compass,
   Database,
   HeartHandshake,
@@ -41,28 +40,28 @@ export function SectionBottlenecksTasks({
   const { ref: tasksRef, inView: tasksInView } = useInViewOnce<HTMLDivElement>();
 
   const [selectedGapId, setSelectedGapId] = useState<string | null>(null);
-  const [expandedTaskId, setExpandedTaskId] = useState<string | null>(null);
+  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
 
   const highlightedTaskIds = selectedGapId
     ? new Set(getLinkedTasksForGap(selectedGapId))
-    : expandedTaskId
-      ? new Set([expandedTaskId])
+    : selectedTaskId
+      ? new Set([selectedTaskId])
       : new Set<string>();
 
-  const highlightedGapIds = expandedTaskId
-    ? new Set(getLinkedGapsForTask(expandedTaskId))
+  const highlightedGapIds = selectedTaskId
+    ? new Set(getLinkedGapsForTask(selectedTaskId))
     : selectedGapId
       ? new Set([selectedGapId])
       : new Set<string>();
 
   const handleSelectGap = (gapId: string) => {
-    setExpandedTaskId(null);
+    setSelectedTaskId(null);
     setSelectedGapId((prev) => (prev === gapId ? null : gapId));
   };
 
   const handleToggleTask = (taskId: string) => {
     setSelectedGapId(null);
-    setExpandedTaskId((prev) => (prev === taskId ? null : taskId));
+    setSelectedTaskId((prev) => (prev === taskId ? null : taskId));
   };
 
   return (
@@ -105,7 +104,7 @@ export function SectionBottlenecksTasks({
               {gapRecords.map((gap, idx) => {
                 const isSelected = selectedGapId === gap.id;
                 const isHighlighted = highlightedGapIds.has(gap.id);
-                const isDimmed = (selectedGapId || expandedTaskId) && !isHighlighted;
+                const isDimmed = (selectedGapId || selectedTaskId) && !isHighlighted;
 
                 return (
                   <div
@@ -140,26 +139,20 @@ export function SectionBottlenecksTasks({
             </div>
           </div>
 
-          {/* Right column: 6 expandable 2027 tasks */}
+          {/* Right column: 6 priority 2027 tasks */}
           <div ref={tasksRef} className="lg:col-span-7">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3 mb-4 border-b border-[#138A83]">
               <h3 className="text-[16px] font-semibold text-[#173B57]">
                 6 nhiệm vụ trọng tâm năm 2027
               </h3>
-              <span className="text-[12px] text-[#0F726C] font-medium whitespace-nowrap shrink-0">
-                Nhấn để mở rộng
-              </span>
             </div>
 
             <div className="space-y-3">
               {tasks.map((task, idx) => {
-                const isExpanded = expandedTaskId === task.id;
+                const isSelected = selectedTaskId === task.id;
                 const isHighlighted = highlightedTaskIds.has(task.id);
-                const isDimmed = (selectedGapId || expandedTaskId) && !isHighlighted;
+                const isDimmed = (selectedGapId || selectedTaskId) && !isHighlighted;
                 const Icon = TASK_ICONS[idx % TASK_ICONS.length];
-                const linkedGapNames = getLinkedGapsForTask(task.id)
-                  .map((gapId) => gapRecords.find((g) => g.id === gapId)?.ten_chi_so)
-                  .filter((name): name is string => Boolean(name));
 
                 return (
                   <div
@@ -169,7 +162,7 @@ export function SectionBottlenecksTasks({
                   >
                     <div
                       className={`border transition-all ${
-                        isExpanded
+                        isSelected
                           ? 'bg-[#DDF2EE]/45 border-[#138A83] shadow-[0_1px_3px_rgba(23,59,87,0.06)]'
                           : isHighlighted
                             ? 'bg-[#DDF2EE]/30 border-[#138A83]/75'
@@ -179,12 +172,12 @@ export function SectionBottlenecksTasks({
                       <button
                         type="button"
                         onClick={() => handleToggleTask(task.id)}
-                        aria-expanded={isExpanded}
+                        aria-pressed={isSelected}
                         className="w-full text-left p-5 cursor-pointer flex items-start gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#138A83]"
                       >
                         <span
                           className={`w-9 h-9 inline-flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                            isExpanded || isHighlighted
+                            isSelected || isHighlighted
                               ? 'bg-[#138A83] text-white'
                               : 'bg-[#DDF2EE] text-[#138A83]'
                           }`}
@@ -199,35 +192,7 @@ export function SectionBottlenecksTasks({
                             {task.mo_ta}
                           </p>
                         </div>
-                        <ChevronDown
-                          className={`w-4.5 h-4.5 text-[#5E6D7B] shrink-0 mt-1 transition-transform duration-200 ${
-                            isExpanded ? 'rotate-180 text-[#138A83]' : ''
-                          }`}
-                          aria-hidden="true"
-                        />
                       </button>
-
-                      {isExpanded && (
-                        <div className="px-5 pb-5 pt-3 border-t border-[#C6DED9] ml-[52px] space-y-2.5 text-[13px]">
-                          {linkedGapNames.length > 0 && (
-                            <div>
-                              <p className="text-[12px] font-medium text-[#9A6324] mb-1">
-                                Điểm nghẽn liên quan:
-                              </p>
-                              <ul className="space-y-1 text-[#465563]">
-                                {linkedGapNames.map((name) => (
-                                  <li key={name} className="leading-snug">
-                                    · {name}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-                          <p className="text-[11px] font-mono text-[#5E6D7B]">
-                            Nguồn tham chiếu: {task.nguon}
-                          </p>
-                        </div>
-                      )}
                     </div>
                   </div>
                 );

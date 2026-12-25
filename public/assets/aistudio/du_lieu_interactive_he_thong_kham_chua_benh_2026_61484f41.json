@@ -77,9 +77,9 @@
     {
       "id": "ACC-001",
       "ten_chi_so": "Người được khám sức khỏe định kỳ, sàng lọc",
-      "gia_tri": 90000000.0,
+      "gia_tri": 93900000.0,
       "don_vi": "người",
-      "mo_ta": "Khoảng 90 triệu người dân được khám sức khỏe định kỳ, sàng lọc.",
+      "mo_ta": "Khoảng 93,9 triệu người dân được khám sức khỏe định kỳ, sàng lọc.",
       "nguon": "Cục Quản lý Khám, chữa bệnh",
       "loai_bieu_do": "KPI lớn",
       "noi_dung_tuong_tac": "Nhấn mạnh quy mô triển khai khám sức khỏe, sàng lọc trên diện rộng.",
@@ -89,12 +89,12 @@
     {
       "id": "ACC-002",
       "ten_chi_so": "Tỷ lệ dân số được khám sức khỏe định kỳ, sàng lọc",
-      "gia_tri": 90.0,
+      "gia_tri": 91.88,
       "don_vi": "%",
-      "mo_ta": "Tương đương khoảng 90% dân số.",
+      "mo_ta": "Tương đương khoảng 91,88% dân số.",
       "nguon": "Cục Quản lý Khám, chữa bệnh",
       "loai_bieu_do": "Progress bar / vòng tròn tỷ lệ",
-      "noi_dung_tuong_tac": "Hiển thị 90% trên thang 100%; ghi rõ số liệu khoảng.",
+      "noi_dung_tuong_tac": "Hiển thị 91,88% trên thang 100%; ghi rõ số liệu khoảng.",
       "ghi_chu_gioi_han": "Không tự tính ngược quy mô dân số; tài liệu không nêu mẫu số cụ thể.",
       "loai_gia_tri": "approx"
     },
@@ -409,8 +409,8 @@
     {
       "thu_tu": "02",
       "phan": "Tiếp cận dịch vụ",
-      "noi_dung_du_lieu": "Khoảng 90 triệu người được khám sức khỏe định kỳ, sàng lọc; khoảng 90% dân số.",
-      "goi_y_trinh_bay": "KPI lớn, vòng tròn tỷ lệ và progress bar 90%."
+      "noi_dung_du_lieu": "Khoảng 93,9 triệu người được khám sức khỏe định kỳ, sàng lọc; khoảng 91,88% dân số.",
+      "goi_y_trinh_bay": "KPI lớn, vòng tròn tỷ lệ và progress bar 91,88%."
     },
     {
       "thu_tu": "03",
@@ -440,7 +440,7 @@
     },
     {
       "id": "2027-02",
-      "nhiem_vu_2027": "Nâng cao chất lượng thực chất và an toàn người bệnh",
+      "nhiem_vu_2027": "Nâng cao chất lượng và an toàn người bệnh",
       "mo_ta": "Triển khai tiêu chuẩn chất lượng nâng cao; chuẩn hóa quy trình; kiểm soát nhiễm khuẩn; phòng ngừa và giảm sự cố y khoa.",
       "nguon": "Trang 3, dòng 101-107"
     },
@@ -484,7 +484,7 @@
     },
     {
       "hang_muc": "Lượt và người",
-      "quy_tac_su_dung": "Trên 200 triệu là lượt khám bệnh, chữa bệnh ngoại trú, không phải số người duy nhất; khoảng 90 triệu người được khám sức khỏe định kỳ, khám sàng lọc là chỉ số tính theo người, không phải lượt và không cộng gộp vào lượt khám ngoại trú."
+      "quy_tac_su_dung": "Trên 200 triệu là lượt khám bệnh, chữa bệnh ngoại trú, không phải số người duy nhất; khoảng 93,9 triệu người được khám sức khỏe định kỳ, khám sàng lọc là chỉ số tính theo người, không phải lượt và không cộng gộp vào lượt khám ngoại trú."
     },
     {
       "hang_muc": "Bệnh án điện tử",
@@ -500,7 +500,7 @@
     },
     {
       "hang_muc": "Khám sức khỏe",
-      "quy_tac_su_dung": "Thống nhất ghi khoảng 90 triệu người (tương đương khoảng 90% dân số), tách biệt với chỉ số lượt khám ngoại trú."
+      "quy_tac_su_dung": "Thống nhất ghi khoảng 93,9 triệu người (tương đương khoảng 91,88% dân số), tách biệt với chỉ số lượt khám ngoại trú."
     },
     {
       "hang_muc": "Kỹ thuật chuyển giao",

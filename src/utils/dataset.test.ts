@@ -77,12 +77,12 @@ test('formatRecordDisplayValue preserves approx, gt, exact, status, and qualitat
   assert.equal(findRecord(dataset.data, 'SYS-007'), undefined);
 
   const acc001 = findRecord(dataset.data, 'ACC-001')!;
-  assert.equal(formatRecordDisplayValue(acc001).headline, 'Khoảng 90 triệu');
+  assert.equal(formatRecordDisplayValue(acc001).headline, 'Khoảng 93,9 triệu');
   assert.equal(formatRecordDisplayValue(acc001).unitLabel, 'người');
   assert.ok(!acc001.mo_ta.includes('89,3'));
 
   const acc002 = findRecord(dataset.data, 'ACC-002')!;
-  assert.equal(formatRecordDisplayValue(acc002).headline, 'Khoảng 90%');
+  assert.equal(formatRecordDisplayValue(acc002).headline, 'Khoảng 91,88%');
 
   const tech001 = findRecord(dataset.data, 'TECH-001')!;
   assert.equal(tech001.gia_tri, 40);

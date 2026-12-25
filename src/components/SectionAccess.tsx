@@ -1,5 +1,5 @@
 import { HeartPulse, ShieldCheck, Users } from 'lucide-react';
-import { DataRecord, findRecord } from '../utils/dataset';
+import { DataRecord, findRecord, formatVietnameseNumber } from '../utils/dataset';
 import { useInViewOnce } from '../hooks/useDataMotion';
 import { CountUp } from './CountUp';
 
@@ -11,7 +11,8 @@ export function SectionAccess({ records }: SectionAccessProps) {
   const { ref: cardRef, inView: cardInView } = useInViewOnce<HTMLDivElement>();
   const acc001 = findRecord(records, 'ACC-001');
   const acc002 = findRecord(records, 'ACC-002');
-  const pct = acc002?.gia_tri ?? 90;
+  const pct = acc002?.gia_tri ?? 91.88;
+  const pctLabel = formatVietnameseNumber(pct);
 
   const radius = 56;
   const circumference = 2 * Math.PI * radius;
@@ -42,13 +43,13 @@ export function SectionAccess({ records }: SectionAccessProps) {
           </h2>
         </div>
 
-        {/* Balanced metrics band: Khoảng 90 triệu người + radial 90% ring + progress bar */}
+        {/* Balanced metrics band: Khoảng 93,9 triệu người + radial 91,88% ring + progress bar */}
         <div
           ref={cardRef}
           className={`reveal-item ${cardInView ? 'is-visible' : ''} bg-white border border-[#C6DED9] shadow-[0_1px_3px_rgba(23,59,87,0.06)] p-6 md:p-10`}
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Primary KPI: Khoảng 90 triệu người */}
+            {/* Primary KPI: Khoảng 93,9 triệu người */}
             <div className="lg:col-span-5 lg:pr-8 lg:border-r border-[#C6DED9]">
               <div className="w-10 h-10 mb-4 inline-flex items-center justify-center bg-[#DDF2EE] text-[#138A83]">
                 <Users className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
@@ -56,10 +57,10 @@ export function SectionAccess({ records }: SectionAccessProps) {
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span className="font-serif text-[40px] sm:text-[48px] font-semibold tracking-tight text-[#138A83] leading-none">
                   <CountUp
-                    value={(acc001?.gia_tri ?? 90000000) / 1_000_000}
+                    value={(acc001?.gia_tri ?? 93900000) / 1_000_000}
                     active={cardInView}
                     durationMs={1000}
-                    decimals={0}
+                    decimals={1}
                     prefix="Khoảng "
                     suffix=" triệu"
                   />
@@ -67,18 +68,18 @@ export function SectionAccess({ records }: SectionAccessProps) {
                 <span className="text-[17px] text-[#465563]">người</span>
               </div>
               <p className="mt-3 text-[15px] leading-relaxed text-[#465563]">
-                Khoảng 90 triệu người được khám sức khỏe định kỳ, khám sàng lọc, tương đương khoảng 90% dân số.
+                Khoảng 93,9 triệu người được khám sức khỏe định kỳ, khám sàng lọc, tương đương khoảng 91,88% dân số.
               </p>
             </div>
 
-            {/* Radial ring + progress bar for 90% */}
+            {/* Radial ring + progress bar for 91,88% */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
               <div className="sm:col-span-5 flex flex-col items-center">
                 <svg
                   viewBox="0 0 144 144"
                   className="w-36 h-36"
                   role="img"
-                  aria-label="Vòng tròn tỷ lệ 90% dân số được khám sức khỏe định kỳ, sàng lọc"
+                  aria-label={`Vòng tròn tỷ lệ ${pctLabel}% dân số được khám sức khỏe định kỳ, sàng lọc`}
                 >
                   <circle
                     cx="72"
@@ -105,9 +106,9 @@ export function SectionAccess({ records }: SectionAccessProps) {
                     x="72"
                     y="68"
                     textAnchor="middle"
-                    className="fill-[#173B57] font-serif text-[26px] font-semibold tabular-nums"
+                    className="fill-[#173B57] font-serif text-[21px] font-semibold tabular-nums"
                   >
-                    90%
+                    {pctLabel}%
                   </text>
                   <text
                     x="72"
@@ -129,7 +130,7 @@ export function SectionAccess({ records }: SectionAccessProps) {
                 <div
                   className="w-full h-9 bg-[#E8EEF0] flex overflow-hidden border border-[#DCE4E8]"
                   role="img"
-                  aria-label="Khoảng 90% dân số được khám sức khỏe định kỳ, sàng lọc trên thang 100%"
+                  aria-label={`Khoảng ${pctLabel}% dân số được khám sức khỏe định kỳ, sàng lọc trên thang 100%`}
                 >
                   <div
                     className={`bar-grow ${cardInView ? 'is-visible' : ''} h-full flex w-full`}
@@ -139,8 +140,8 @@ export function SectionAccess({ records }: SectionAccessProps) {
                       className="h-full bg-[#138A83] flex items-center justify-end pr-3"
                       style={{ width: `${pct}%` }}
                     >
-                      <span className="font-mono text-[12px] text-white font-medium tabular-nums">
-                        Khoảng 90%
+                      <span className="font-mono text-[12px] text-white font-medium tabular-nums whitespace-nowrap">
+                        Khoảng {pctLabel}%
                       </span>
                     </div>
                     <div

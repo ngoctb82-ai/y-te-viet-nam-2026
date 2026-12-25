@@ -159,7 +159,7 @@ export function findRecord(records: DataRecord[], id: string): DataRecord | unde
 
 export function formatVietnameseNumber(value: number): string {
   return new Intl.NumberFormat('vi-VN', {
-    maximumFractionDigits: 1,
+    maximumFractionDigits: 2,
   }).format(value);
 }
 
