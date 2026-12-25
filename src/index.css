@@ -5,23 +5,23 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-paper: #f1f6fb;
-  --color-surface: #e4eef7;
+  --color-paper: #ffffff;
+  --color-surface: #f4f7f8;
   --color-surface-elevated: #ffffff;
-  --color-ink: #102438;
-  --color-ink-secondary: #334e68;
-  --color-ink-muted: #526c85;
-  --color-rule: #c9d9e8;
-  --color-rule-strong: #a9c2da;
-  --color-accent: #0e5a9e;
-  --color-accent-hover: #0a467d;
-  --color-accent-soft: #e3effa;
-  --color-private: #b66e22;
-  --color-private-soft: #f7efe5;
-  --color-qualitative: #8f3a2e;
-  --color-qualitative-soft: #f7ebe9;
-  --color-pending: #4a5a75;
-  --color-pending-soft: #edf1f7;
+  --color-ink: #173b57;
+  --color-ink-secondary: #465563;
+  --color-ink-muted: #5e6d7b;
+  --color-rule: #dce4e8;
+  --color-rule-strong: #c2cfd6;
+  --color-accent: #138a83;
+  --color-accent-hover: #0f726c;
+  --color-accent-soft: #ddf2ee;
+  --color-secondary-chart: #5b9bd5;
+  --color-qualitative: #d99a55;
+  --color-qualitative-text: #9a6324;
+  --color-qualitative-soft: #fdf7ef;
+  --color-pending: #465563;
+  --color-pending-soft: #f4f7f8;
 }
 
 @layer base {
@@ -51,8 +51,8 @@
 .hatch-gap {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(16, 36, 56, 0.055),
-    rgba(16, 36, 56, 0.055) 4px,
+    rgba(70, 85, 99, 0.08),
+    rgba(70, 85, 99, 0.08) 4px,
     transparent 4px,
     transparent 9px
   );
@@ -61,10 +61,10 @@
 .hatch-open-ended {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(14, 90, 158, 0.16),
-    rgba(14, 90, 158, 0.16) 4px,
-    rgba(14, 90, 158, 0.04) 4px,
-    rgba(14, 90, 158, 0.04) 9px
+    rgba(19, 138, 131, 0.18),
+    rgba(19, 138, 131, 0.18) 4px,
+    rgba(19, 138, 131, 0.04) 4px,
+    rgba(19, 138, 131, 0.04) 9px
   );
 }
 

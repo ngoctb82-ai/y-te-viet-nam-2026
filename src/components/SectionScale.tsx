@@ -46,22 +46,22 @@ export function SectionScale({ records }: SectionScaleProps) {
     <section
       id="quy-mo"
       aria-labelledby="heading-quy-mo"
-      className="py-16 md:py-24 border-b border-[#C9D9E8] bg-[#F1F6FB] scroll-mt-16"
+      className="py-16 md:py-24 border-b border-[#DCE4E8] bg-[#F4F7F8] scroll-mt-16"
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-8">
         {/* Chapter header */}
         <div className="max-w-3xl mb-10 md:mb-12">
-          <div className="flex items-center gap-2 text-[12px] text-[#526C85] mb-3">
-            <span className="inline-flex items-center justify-center w-6 h-6 bg-[#E3EFFA] text-[#0E5A9E] shrink-0">
+          <div className="flex items-center gap-2 text-[12px] text-[#465563] mb-3">
+            <span className="inline-flex items-center justify-center w-6 h-6 bg-[#DDF2EE] text-[#138A83] shrink-0">
               <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
-            <span className="font-mono text-[#0E5A9E] font-medium">01</span>
+            <span className="font-mono text-[#0F726C] font-medium">01</span>
             <span aria-hidden="true">·</span>
             <span>Quy mô hệ thống</span>
           </div>
           <h2
             id="heading-quy-mo"
-            className="font-serif text-[30px] sm:text-[36px] font-semibold leading-[1.18] text-[#102438]"
+            className="font-serif text-[30px] sm:text-[36px] font-semibold leading-[1.18] text-[#173B57]"
           >
             Mạng lưới rộng khắp và khối lượng phục vụ lớn
           </h2>
@@ -75,12 +75,12 @@ export function SectionScale({ records }: SectionScaleProps) {
           {/* Left: Scale distinction (~50,000 facilities vs ~1,600 hospitals) */}
           <div
             style={{ transitionDelay: '0ms' }}
-            className={`reveal-item ${networkInView ? 'is-visible' : ''} lg:col-span-5 bg-white border border-[#C9D9E8] p-6 md:p-8 flex flex-col justify-center`}
+            className={`reveal-item ${networkInView ? 'is-visible' : ''} lg:col-span-5 bg-white border border-[#DCE4E8] shadow-[0_1px_3px_rgba(23,59,87,0.05)] p-6 md:p-8 flex flex-col justify-center`}
           >
-            <div className="pb-6 border-b border-[#DCE7F2]">
-              <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-[#334E68]">
+            <div className="pb-6 border-b border-[#E6ECEF]">
+              <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-[#465563]">
                 <span className="inline-flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-[#0E5A9E] shrink-0" aria-hidden="true" />
+                  <Building2 className="w-4 h-4 text-[#138A83] shrink-0" aria-hidden="true" />
                   <span>Tổng số cơ sở khám bệnh, chữa bệnh</span>
                 </span>
                 <InfoTooltip
@@ -90,7 +90,7 @@ export function SectionScale({ records }: SectionScaleProps) {
                 />
               </div>
               <div className="mt-2.5 flex items-baseline gap-2 flex-wrap">
-                <span className="font-serif text-[36px] sm:text-[40px] font-semibold text-[#102438] leading-none">
+                <span className="font-serif text-[36px] sm:text-[40px] font-semibold text-[#138A83] leading-none">
                   <CountUp
                     value={sys001?.gia_tri ?? 50000}
                     active={networkInView}
@@ -98,14 +98,14 @@ export function SectionScale({ records }: SectionScaleProps) {
                     prefix="Khoảng "
                   />
                 </span>
-                <span className="text-[15px] text-[#334E68]">cơ sở</span>
+                <span className="text-[15px] text-[#465563]">cơ sở</span>
               </div>
             </div>
 
             <div className="pt-6">
-              <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-[#0E5A9E]">
+              <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-[#173B57]">
                 <span className="inline-flex items-center gap-2">
-                  <Hospital className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <Hospital className="w-4 h-4 text-[#138A83] shrink-0" aria-hidden="true" />
                   <span>Trong đó có số bệnh viện</span>
                 </span>
                 <InfoTooltip
@@ -115,7 +115,7 @@ export function SectionScale({ records }: SectionScaleProps) {
                 />
               </div>
               <div className="mt-2 flex items-baseline gap-2 flex-wrap">
-                <span className="font-serif text-[30px] font-semibold text-[#0E5A9E] leading-none">
+                <span className="font-serif text-[30px] font-semibold text-[#173B57] leading-none">
                   <CountUp
                     value={sys002?.gia_tri ?? 1600}
                     active={networkInView}
@@ -124,7 +124,7 @@ export function SectionScale({ records }: SectionScaleProps) {
                     prefix="Khoảng "
                   />
                 </span>
-                <span className="text-[14px] text-[#334E68]">bệnh viện</span>
+                <span className="text-[14px] text-[#465563]">bệnh viện</span>
               </div>
             </div>
           </div>
@@ -132,11 +132,11 @@ export function SectionScale({ records }: SectionScaleProps) {
           {/* Right: Interactive Hospital Ownership Composition */}
           <div
             style={{ transitionDelay: '140ms' }}
-            className={`reveal-item ${networkInView ? 'is-visible' : ''} lg:col-span-7 bg-white border border-[#C9D9E8] p-6 md:p-8 flex flex-col justify-center`}
+            className={`reveal-item ${networkInView ? 'is-visible' : ''} lg:col-span-7 bg-white border border-[#DCE4E8] shadow-[0_1px_3px_rgba(23,59,87,0.05)] p-6 md:p-8 flex flex-col justify-center`}
           >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
               <div className="flex items-center gap-2">
-                <h3 className="text-[18px] font-semibold text-[#102438]">
+                <h3 className="text-[18px] font-semibold text-[#173B57]">
                   Bệnh viện công lập và tư nhân
                 </h3>
                 <InfoTooltip
@@ -148,7 +148,7 @@ export function SectionScale({ records }: SectionScaleProps) {
               <div
                 role="group"
                 aria-label="Chọn nhóm bệnh viện"
-                className="inline-flex items-center gap-1 p-1 bg-[#E4EEF7] self-start shrink-0"
+                className="inline-flex items-center gap-1 p-1 bg-[#F4F7F8] border border-[#E6ECEF] self-start shrink-0"
               >
                 {(
                   [
@@ -164,8 +164,8 @@ export function SectionScale({ records }: SectionScaleProps) {
                     aria-pressed={hospitalView === tab.key}
                     className={`px-3 py-1.5 text-[12px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       hospitalView === tab.key
-                        ? 'bg-white text-[#102438] shadow-[0_1px_2px_rgba(16,36,56,0.08)]'
-                        : 'text-[#526C85] hover:text-[#102438]'
+                        ? 'bg-[#138A83] text-white shadow-[0_1px_2px_rgba(23,59,87,0.12)]'
+                        : 'text-[#465563] hover:text-[#173B57]'
                     }`}
                   >
                     {tab.label}
@@ -187,7 +187,7 @@ export function SectionScale({ records }: SectionScaleProps) {
                     cy="90"
                     r={radius}
                     fill="none"
-                    stroke="#DCE7F2"
+                    stroke="#E8EEF0"
                     strokeWidth="22"
                   />
                   <circle
@@ -195,7 +195,7 @@ export function SectionScale({ records }: SectionScaleProps) {
                     cy="90"
                     r={radius}
                     fill="none"
-                    stroke="#0E5A9E"
+                    stroke="#173B57"
                     strokeWidth={hospitalView === 'public' ? 26 : 22}
                     strokeDasharray={`${networkInView ? publicStroke : 0} ${circumference}`}
                     strokeDashoffset={0}
@@ -209,7 +209,7 @@ export function SectionScale({ records }: SectionScaleProps) {
                     cy="90"
                     r={radius}
                     fill="none"
-                    stroke="#B66E22"
+                    stroke="#5B9BD5"
                     strokeWidth={hospitalView === 'private' ? 26 : 22}
                     strokeDasharray={`${networkInView ? privateStroke : 0} ${circumference}`}
                     strokeDashoffset={networkInView ? -publicStroke : 0}
@@ -223,7 +223,7 @@ export function SectionScale({ records }: SectionScaleProps) {
                     x="90"
                     y="85"
                     textAnchor="middle"
-                    className="fill-[#102438] font-serif text-[22px] font-semibold tabular-nums"
+                    className="fill-[#173B57] font-serif text-[22px] font-semibold tabular-nums"
                   >
                     {hospitalView === 'public'
                       ? '~1.200'
@@ -235,7 +235,7 @@ export function SectionScale({ records }: SectionScaleProps) {
                     x="90"
                     y="105"
                     textAnchor="middle"
-                    className="fill-[#526C85] font-sans text-[11px]"
+                    className="fill-[#5E6D7B] font-sans text-[11px]"
                   >
                     {hospitalView === 'public'
                       ? 'công lập (~75%)'
@@ -246,20 +246,20 @@ export function SectionScale({ records }: SectionScaleProps) {
                 </svg>
 
                 <div className="w-full max-w-[260px] mt-4">
-                  <div className="h-3 w-full flex overflow-hidden bg-[#DCE7F2]">
+                  <div className="h-3 w-full flex overflow-hidden bg-[#E8EEF0]">
                     <div
                       className={`bar-grow ${networkInView ? 'is-visible' : ''} h-full flex w-full`}
                       style={{ transitionDelay: '220ms' }}
                     >
                       <div
-                        className="h-full bg-[#0E5A9E] transition-opacity duration-200"
+                        className="h-full bg-[#173B57] transition-opacity duration-200"
                         style={{
                           width: `${share.publicShareApproxPct}%`,
                           opacity: hospitalView === 'private' ? 0.3 : 1,
                         }}
                       />
                       <div
-                        className="h-full bg-[#B66E22] transition-opacity duration-200"
+                        className="h-full bg-[#5B9BD5] transition-opacity duration-200"
                         style={{
                           width: `${share.privateShareApproxPct}%`,
                           opacity: hospitalView === 'public' ? 0.3 : 1,
@@ -271,32 +271,32 @@ export function SectionScale({ records }: SectionScaleProps) {
                     <button
                       type="button"
                       onClick={() => setHospitalView('public')}
-                      className="w-full flex items-center justify-between text-left hover:text-[#0E5A9E] cursor-pointer"
+                      className="w-full flex items-center justify-between text-left hover:text-[#0F726C] cursor-pointer"
                     >
-                      <span className="flex items-center gap-2 text-[#102438]">
+                      <span className="flex items-center gap-2 text-[#173B57]">
                         <span
-                          className="w-2.5 h-2.5 bg-[#0E5A9E] inline-block shrink-0"
+                          className="w-2.5 h-2.5 bg-[#173B57] inline-block shrink-0"
                           aria-hidden="true"
                         />
                         <span>Công lập</span>
                       </span>
-                      <span className="font-mono tabular-nums text-[#334E68]">
+                      <span className="font-mono tabular-nums text-[#465563]">
                         Khoảng 1.200 (~75%)
                       </span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setHospitalView('private')}
-                      className="w-full flex items-center justify-between text-left hover:text-[#B66E22] cursor-pointer"
+                      className="w-full flex items-center justify-between text-left hover:text-[#2F6EA8] cursor-pointer"
                     >
-                      <span className="flex items-center gap-2 text-[#102438]">
+                      <span className="flex items-center gap-2 text-[#173B57]">
                         <span
-                          className="w-2.5 h-2.5 bg-[#B66E22] inline-block shrink-0"
+                          className="w-2.5 h-2.5 bg-[#5B9BD5] inline-block shrink-0"
                           aria-hidden="true"
                         />
                         <span>Tư nhân</span>
                       </span>
-                      <span className="font-mono tabular-nums text-[#334E68]">
+                      <span className="font-mono tabular-nums text-[#465563]">
                         Khoảng 400 (~25%)
                       </span>
                     </button>
@@ -304,29 +304,29 @@ export function SectionScale({ records }: SectionScaleProps) {
                 </div>
               </div>
 
-              <div className="md:col-span-7 border-t md:border-t-0 md:border-l border-[#DCE7F2] pt-5 md:pt-0 md:pl-6 flex flex-col justify-center">
+              <div className="md:col-span-7 border-t md:border-t-0 md:border-l border-[#E6ECEF] pt-5 md:pt-0 md:pl-6 flex flex-col justify-center">
                 {activeHospitalRecord && (
                   <>
-                    <h4 className="text-[17px] font-semibold text-[#102438]">
+                    <h4 className="text-[17px] font-semibold text-[#173B57]">
                       {activeHospitalRecord.ten_chi_so}
                     </h4>
                     <div className="mt-2 flex items-baseline gap-2 flex-wrap">
-                      <span className="font-serif text-[30px] font-semibold text-[#102438] tabular-nums">
+                      <span className="font-serif text-[30px] font-semibold text-[#138A83] tabular-nums">
                         {formatRecordDisplayValue(activeHospitalRecord).headline}
                       </span>
-                      <span className="text-[14px] text-[#334E68]">bệnh viện</span>
+                      <span className="text-[14px] text-[#465563]">bệnh viện</span>
                       {hospitalView === 'public' && (
-                        <span className="text-[13px] font-mono text-[#0E5A9E] tabular-nums">
+                        <span className="text-[13px] font-mono text-[#173B57] tabular-nums">
                           (ước tính ~{share.publicShareApproxPct}%)
                         </span>
                       )}
                       {hospitalView === 'private' && (
-                        <span className="text-[13px] font-mono text-[#B66E22] tabular-nums">
+                        <span className="text-[13px] font-mono text-[#2F6EA8] tabular-nums">
                           (ước tính ~{share.privateShareApproxPct}%)
                         </span>
                       )}
                     </div>
-                    <p className="mt-3 text-[14px] leading-relaxed text-[#334E68]">
+                    <p className="mt-3 text-[14px] leading-relaxed text-[#465563]">
                       {activeHospitalRecord.mo_ta}
                     </p>
                   </>
@@ -339,21 +339,21 @@ export function SectionScale({ records }: SectionScaleProps) {
         {/* Sub-module B: Service Volume strictly in unit "lượt" (NO 90M visits here!) */}
         <div
           ref={volumeRef}
-          className={`reveal-item ${volumeInView ? 'is-visible' : ''} bg-white border border-[#C9D9E8] p-6 md:p-8`}
+          className={`reveal-item ${volumeInView ? 'is-visible' : ''} bg-white border border-[#DCE4E8] shadow-[0_1px_3px_rgba(23,59,87,0.05)] p-6 md:p-8`}
         >
-          <div className="pb-5 border-b border-[#DCE7F2] flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-            <h3 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#102438]">
+          <div className="pb-5 border-b border-[#E6ECEF] flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+            <h3 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#173B57]">
               Khối lượng phục vụ khám bệnh, chữa bệnh năm 2026
             </h3>
-            <span className="text-[12px] text-[#526C85]">Đơn vị tính: lượt dịch vụ</span>
+            <span className="text-[12px] text-[#5E6D7B]">Đơn vị tính: lượt dịch vụ</span>
           </div>
 
           <div className="pt-7 space-y-8">
             {/* Bar 1: Trên 200 triệu lượt khám bệnh, chữa bệnh ngoại trú */}
             <div>
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-2.5">
-                <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#102438]">
-                  <Stethoscope className="w-4 h-4 text-[#0E5A9E] shrink-0" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#173B57]">
+                  <Stethoscope className="w-4 h-4 text-[#138A83] shrink-0" aria-hidden="true" />
                   <span>{sys005?.ten_chi_so}</span>
                   <InfoTooltip
                     label="Lưu ý lượt khám ngoại trú"
@@ -362,7 +362,7 @@ export function SectionScale({ records }: SectionScaleProps) {
                   />
                 </span>
                 <div className="flex items-baseline gap-1.5 shrink-0">
-                  <span className="font-serif text-[26px] font-semibold text-[#102438]">
+                  <span className="font-serif text-[26px] font-semibold text-[#138A83]">
                     <CountUp
                       value={(sys005?.gia_tri ?? 200000000) / 1_000_000}
                       active={volumeInView}
@@ -371,24 +371,24 @@ export function SectionScale({ records }: SectionScaleProps) {
                       suffix=" triệu"
                     />
                   </span>
-                  <span className="text-[14px] text-[#334E68]">lượt</span>
+                  <span className="text-[14px] text-[#465563]">lượt</span>
                 </div>
               </div>
-              <div className="w-full h-9 bg-[#E4EEF7] overflow-hidden relative flex">
+              <div className="w-full h-9 bg-[#E8EEF0] overflow-hidden relative flex">
                 <div
                   className={`bar-grow ${volumeInView ? 'is-visible' : ''} h-full flex w-full`}
                   role="img"
                   aria-label="Trên 200 triệu lượt khám bệnh, chữa bệnh ngoại trú"
                 >
-                  <div className="h-full bg-[#0E5A9E]" style={{ width: '92%' }} />
+                  <div className="h-full bg-[#138A83]" style={{ width: '92%' }} />
                   <div
-                    className="h-full hatch-open-ended border-l border-dashed border-[#0E5A9E]/60"
+                    className="h-full hatch-open-ended border-l border-dashed border-[#138A83]/60"
                     style={{ width: '8%' }}
                     title="Ngưỡng tối thiểu trên 200 triệu lượt"
                   />
                 </div>
               </div>
-              <p className="mt-2 text-[13px] text-[#526C85] leading-relaxed">
+              <p className="mt-2 text-[13px] text-[#465563] leading-relaxed">
                 {sys005?.mo_ta}
               </p>
             </div>
@@ -396,8 +396,8 @@ export function SectionScale({ records }: SectionScaleProps) {
             {/* Bar 2: Trên 20 triệu lượt điều trị nội trú */}
             <div>
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-2.5">
-                <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#102438]">
-                  <BedDouble className="w-4 h-4 text-[#1F75B8] shrink-0" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#173B57]">
+                  <BedDouble className="w-4 h-4 text-[#5B9BD5] shrink-0" aria-hidden="true" />
                   <span>{sys006?.ten_chi_so}</span>
                   <InfoTooltip
                     label="Giải thích lượt điều trị nội trú"
@@ -405,7 +405,7 @@ export function SectionScale({ records }: SectionScaleProps) {
                   />
                 </span>
                 <div className="flex items-baseline gap-1.5 shrink-0">
-                  <span className="font-serif text-[26px] font-semibold text-[#102438]">
+                  <span className="font-serif text-[26px] font-semibold text-[#173B57]">
                     <CountUp
                       value={(sys006?.gia_tri ?? 20000000) / 1_000_000}
                       active={volumeInView}
@@ -415,10 +415,10 @@ export function SectionScale({ records }: SectionScaleProps) {
                       suffix=" triệu"
                     />
                   </span>
-                  <span className="text-[14px] text-[#334E68]">lượt</span>
+                  <span className="text-[14px] text-[#465563]">lượt</span>
                 </div>
               </div>
-              <div className="w-full h-9 bg-[#E4EEF7] overflow-hidden">
+              <div className="w-full h-9 bg-[#E8EEF0] overflow-hidden">
                 <div
                   className={`bar-grow ${volumeInView ? 'is-visible' : ''} h-full flex w-full`}
                   style={{ transitionDelay: '140ms' }}
@@ -426,18 +426,18 @@ export function SectionScale({ records }: SectionScaleProps) {
                   aria-label="Trên 20 triệu lượt điều trị nội trú"
                 >
                   <div
-                    className="h-full bg-[#1F75B8]"
+                    className="h-full bg-[#5B9BD5]"
                     style={{ width: '10%' }}
                     title="20 triệu lượt"
                   />
                   <div
-                    className="h-full hatch-open-ended border-r border-dashed border-[#0E5A9E]/45"
+                    className="h-full hatch-open-ended border-r border-dashed border-[#5B9BD5]/60"
                     style={{ width: '5%' }}
                     title="Trên 20 triệu lượt"
                   />
                 </div>
               </div>
-              <p className="mt-2 text-[13px] text-[#526C85] leading-relaxed">
+              <p className="mt-2 text-[13px] text-[#465563] leading-relaxed">
                 {sys006?.mo_ta}
               </p>
             </div>

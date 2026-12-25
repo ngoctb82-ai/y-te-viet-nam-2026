@@ -62,7 +62,7 @@ export function InfoTooltip({
         aria-label={label}
         aria-expanded={open}
         aria-controls={open ? tooltipId : undefined}
-        className="inline-flex items-center justify-center w-6 h-6 text-[#526C85] hover:text-[#0E5A9E] hover:bg-[#E3EFFA] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E5A9E]"
+        className="inline-flex items-center justify-center w-6 h-6 text-[#5E6D7B] hover:text-[#138A83] hover:bg-[#DDF2EE] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A83]"
       >
         <Info className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
       </button>
@@ -71,11 +71,11 @@ export function InfoTooltip({
         <span
           id={tooltipId}
           role="tooltip"
-          className={`absolute bottom-full mb-2 z-30 w-64 max-w-[calc(100vw-3rem)] p-3 bg-[#102438] text-white text-[12px] leading-relaxed font-sans font-normal text-left shadow-[0_8px_24px_rgba(16,36,56,0.22)] ${positionClasses}`}
+          className={`absolute bottom-full mb-2 z-30 w-64 max-w-[calc(100vw-3rem)] p-3 bg-[#173B57] text-white text-[12px] leading-relaxed font-sans font-normal text-left shadow-[0_8px_24px_rgba(23,59,87,0.22)] ${positionClasses}`}
         >
           <span className="block">{content}</span>
           {source && (
-            <span className="block mt-1.5 pt-1.5 border-t border-white/15 font-mono text-[10px] text-[#B7D4EE]">
+            <span className="block mt-1.5 pt-1.5 border-t border-white/15 font-mono text-[10px] text-[#DDF2EE]">
               Nguồn: {source}
             </span>
           )}

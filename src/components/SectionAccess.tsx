@@ -21,22 +21,22 @@ export function SectionAccess({ records }: SectionAccessProps) {
     <section
       id="tiep-can"
       aria-labelledby="heading-tiep-can"
-      className="py-16 md:py-24 border-b border-[#C9D9E8] bg-[#E4EEF7]/75 scroll-mt-16"
+      className="py-16 md:py-24 border-b border-[#DCE4E8] bg-[#FFFFFF] scroll-mt-16"
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-10 md:mb-12">
-          <div className="flex items-center gap-2 text-[12px] text-[#526C85] mb-3">
-            <span className="inline-flex items-center justify-center w-6 h-6 bg-white border border-[#C9D9E8] text-[#0E5A9E] shrink-0">
+          <div className="flex items-center gap-2 text-[12px] text-[#465563] mb-3">
+            <span className="inline-flex items-center justify-center w-6 h-6 bg-[#DDF2EE] text-[#138A83] shrink-0">
               <HeartPulse className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
-            <span className="font-mono text-[#0E5A9E] font-medium">02</span>
+            <span className="font-mono text-[#0F726C] font-medium">02</span>
             <span aria-hidden="true">·</span>
             <span>Tiếp cận dịch vụ</span>
           </div>
           <h2
             id="heading-tiep-can"
-            className="font-serif text-[30px] sm:text-[36px] font-semibold leading-[1.18] text-[#102438]"
+            className="font-serif text-[30px] sm:text-[36px] font-semibold leading-[1.18] text-[#173B57]"
           >
             Độ bao phủ khám sức khỏe định kỳ, sàng lọc
           </h2>
@@ -45,16 +45,16 @@ export function SectionAccess({ records }: SectionAccessProps) {
         {/* Balanced metrics band: Khoảng 90 triệu người + radial 90% ring + progress bar */}
         <div
           ref={cardRef}
-          className={`reveal-item ${cardInView ? 'is-visible' : ''} bg-white border border-[#C9D9E8] p-6 md:p-10`}
+          className={`reveal-item ${cardInView ? 'is-visible' : ''} bg-[#DDF2EE]/30 border border-[#C6DED9] shadow-[0_1px_3px_rgba(23,59,87,0.05)] p-6 md:p-10`}
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Primary KPI: Khoảng 90 triệu người */}
-            <div className="lg:col-span-5 lg:pr-8 lg:border-r border-[#DCE7F2]">
-              <div className="w-10 h-10 mb-4 inline-flex items-center justify-center bg-[#E3EFFA] text-[#0E5A9E]">
+            <div className="lg:col-span-5 lg:pr-8 lg:border-r border-[#C6DED9]">
+              <div className="w-10 h-10 mb-4 inline-flex items-center justify-center bg-[#DDF2EE] text-[#138A83]">
                 <Users className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
               </div>
               <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="font-serif text-[40px] sm:text-[48px] font-semibold tracking-tight text-[#102438] leading-none">
+                <span className="font-serif text-[40px] sm:text-[48px] font-semibold tracking-tight text-[#138A83] leading-none">
                   <CountUp
                     value={(acc001?.gia_tri ?? 90000000) / 1_000_000}
                     active={cardInView}
@@ -64,9 +64,9 @@ export function SectionAccess({ records }: SectionAccessProps) {
                     suffix=" triệu"
                   />
                 </span>
-                <span className="text-[17px] text-[#334E68]">người</span>
+                <span className="text-[17px] text-[#465563]">người</span>
               </div>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#334E68]">
+              <p className="mt-3 text-[15px] leading-relaxed text-[#465563]">
                 Khoảng 90 triệu người được khám sức khỏe định kỳ, khám sàng lọc, tương đương khoảng 90% dân số.
               </p>
             </div>
@@ -85,7 +85,7 @@ export function SectionAccess({ records }: SectionAccessProps) {
                     cy="72"
                     r={radius}
                     fill="none"
-                    stroke="#DCE7F2"
+                    stroke="#E8EEF0"
                     strokeWidth="14"
                   />
                   <circle
@@ -93,7 +93,7 @@ export function SectionAccess({ records }: SectionAccessProps) {
                     cy="72"
                     r={radius}
                     fill="none"
-                    stroke="#0E5A9E"
+                    stroke="#138A83"
                     strokeWidth="14"
                     strokeLinecap="butt"
                     strokeDasharray={`${cardInView ? progressArc : 0} ${circumference}`}
@@ -105,7 +105,7 @@ export function SectionAccess({ records }: SectionAccessProps) {
                     x="72"
                     y="68"
                     textAnchor="middle"
-                    className="fill-[#102438] font-serif text-[26px] font-semibold tabular-nums"
+                    className="fill-[#173B57] font-serif text-[26px] font-semibold tabular-nums"
                   >
                     90%
                   </text>
@@ -113,7 +113,7 @@ export function SectionAccess({ records }: SectionAccessProps) {
                     x="72"
                     y="88"
                     textAnchor="middle"
-                    className="fill-[#526C85] font-sans text-[11px]"
+                    className="fill-[#5E6D7B] font-sans text-[11px]"
                   >
                     dân số
                   </text>
@@ -121,13 +121,13 @@ export function SectionAccess({ records }: SectionAccessProps) {
               </div>
 
               <div className="sm:col-span-7">
-                <div className="flex items-center gap-2 mb-3 text-[15px] font-semibold text-[#102438]">
-                  <ShieldCheck className="w-4.5 h-4.5 text-[#0E5A9E] shrink-0" aria-hidden="true" />
+                <div className="flex items-center gap-2 mb-3 text-[15px] font-semibold text-[#173B57]">
+                  <ShieldCheck className="w-4.5 h-4.5 text-[#138A83] shrink-0" aria-hidden="true" />
                   <span>Tỷ lệ dân số được khám, sàng lọc</span>
                 </div>
 
                 <div
-                  className="w-full h-9 bg-[#E4EEF7] flex overflow-hidden border border-[#C9D9E8]"
+                  className="w-full h-9 bg-[#E8EEF0] flex overflow-hidden border border-[#DCE4E8]"
                   role="img"
                   aria-label="Khoảng 90% dân số được khám sức khỏe định kỳ, sàng lọc trên thang 100%"
                 >
@@ -136,7 +136,7 @@ export function SectionAccess({ records }: SectionAccessProps) {
                     style={{ transitionDelay: '120ms' }}
                   >
                     <div
-                      className="h-full bg-[#0E5A9E] flex items-center justify-end pr-3"
+                      className="h-full bg-[#138A83] flex items-center justify-end pr-3"
                       style={{ width: `${pct}%` }}
                     >
                       <span className="font-mono text-[12px] text-white font-medium tabular-nums">
@@ -150,7 +150,7 @@ export function SectionAccess({ records }: SectionAccessProps) {
                   </div>
                 </div>
 
-                <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-[#526C85] tabular-nums">
+                <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-[#5E6D7B] tabular-nums">
                   <span>0%</span>
                   <span>50%</span>
                   <span>100%</span>

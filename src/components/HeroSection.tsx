@@ -100,30 +100,30 @@ export function HeroSection({ records: _records }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="pt-10 pb-12 md:pt-14 md:pb-16 border-b border-[#C9D9E8] bg-gradient-to-b from-[#DCEAF7] via-[#EBF3FA] to-[#F1F6FB]"
+      className="pt-10 pb-12 md:pt-14 md:pb-16 border-b border-[#DCE4E8] bg-[#FFFFFF]"
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-8">
         {/* Asymmetric cover: Headline left + Documentary collage right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-5 text-left">
-            <h1 className="font-serif text-[34px] sm:text-[42px] xl:text-[50px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#102438]">
+            <h1 className="font-serif text-[34px] sm:text-[42px] xl:text-[50px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#173B57]">
               Hệ thống khám bệnh, chữa bệnh Việt Nam 2026
             </h1>
-            <p className="font-serif italic text-[19px] sm:text-[22px] xl:text-[24px] leading-[1.38] text-[#0E5A9E] mt-4">
+            <p className="font-serif italic text-[19px] sm:text-[22px] xl:text-[24px] leading-[1.38] text-[#138A83] mt-4">
               Từ mở rộng quy mô đến nâng cao chất lượng phục vụ
             </p>
           </div>
 
           {/* Right: 5-photo documentary collage cluster */}
           <div className="lg:col-span-7">
-            <div className="grid grid-cols-12 gap-2.5 p-2.5 bg-white border border-[#C9D9E8]">
+            <div className="grid grid-cols-12 gap-2.5 p-2.5 bg-[#F4F7F8] border border-[#DCE4E8] shadow-[0_1px_4px_rgba(23,59,87,0.05)]">
               {COVER_PHOTOS.map((photo) => (
                 <button
                   key={photo.src}
                   type="button"
                   onClick={() => setLightboxPhoto(photo)}
                   aria-label={`Xem lớn: ${photo.alt}`}
-                  className={`${photo.spanClass} ${photo.aspectClass} relative overflow-hidden bg-[#DCEAF7] group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E5A9E]`}
+                  className={`${photo.spanClass} ${photo.aspectClass} relative overflow-hidden bg-[#E8EEF0] group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#138A83]`}
                 >
                   <img
                     src={photo.src}
@@ -142,29 +142,29 @@ export function HeroSection({ records: _records }: HeroSectionProps) {
         {/* 5-chapter editorial navigation rail (zero duplicated KPI numbers) */}
         <nav
           aria-label="Mục lục khám phá năm phần"
-          className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border border-[#C9D9E8] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#DCE7F2]"
+          className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border border-[#DCE4E8] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#E6ECEF] shadow-[0_1px_3px_rgba(23,59,87,0.04)]"
         >
           {CHAPTER_INDEX.map((item) => (
             <a
               key={item.order}
               href={item.href}
-              className="group flex flex-col justify-between p-5 hover:bg-[#E3EFFA]/55 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E5A9E]"
+              className="group flex flex-col justify-between p-5 hover:bg-[#DDF2EE]/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#138A83]"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="font-mono text-[11px] font-medium text-[#0E5A9E]">
+                  <span className="font-mono text-[11px] font-medium text-[#0F726C]">
                     {item.order}
                   </span>
                   <ArrowDownRight
-                    className="w-4 h-4 text-[#526C85] group-hover:text-[#0E5A9E] group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-all"
+                    className="w-4 h-4 text-[#5E6D7B] group-hover:text-[#138A83] group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-all"
                     aria-hidden="true"
                   />
                 </div>
-                <p className="text-[14px] font-semibold text-[#102438] group-hover:text-[#0E5A9E] transition-colors leading-snug">
+                <p className="text-[14px] font-semibold text-[#173B57] group-hover:text-[#138A83] transition-colors leading-snug">
                   {item.title}
                 </p>
               </div>
-              <p className="mt-2 text-[12px] leading-snug text-[#526C85]">
+              <p className="mt-2 text-[12px] leading-snug text-[#465563]">
                 {item.desc}
               </p>
             </a>
@@ -178,27 +178,27 @@ export function HeroSection({ records: _records }: HeroSectionProps) {
           role="dialog"
           aria-modal="true"
           aria-label={lightboxPhoto.alt}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#102438]/80 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#173B57]/80 backdrop-blur-[2px]"
           onClick={() => setLightboxPhoto(null)}
         >
           <div
-            className="relative max-w-4xl w-full bg-white p-2 border border-[#C9D9E8]"
+            className="relative max-w-4xl w-full bg-white p-2 border border-[#DCE4E8]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setLightboxPhoto(null)}
               aria-label="Đóng ảnh"
-              className="absolute top-3 right-3 z-10 w-9 h-9 inline-flex items-center justify-center bg-[#102438]/75 text-white hover:bg-[#102438] transition-colors cursor-pointer"
+              className="absolute top-3 right-3 z-10 w-9 h-9 inline-flex items-center justify-center bg-[#173B57]/80 text-white hover:bg-[#173B57] transition-colors cursor-pointer"
             >
               <X className="w-4.5 h-4.5" />
             </button>
             <img
               src={lightboxPhoto.src}
               alt={lightboxPhoto.alt}
-              className="w-full max-h-[80vh] object-contain bg-[#F1F6FB]"
+              className="w-full max-h-[80vh] object-contain bg-[#F4F7F8]"
             />
-            <p className="px-3 py-2.5 text-[13px] font-serif italic text-[#526C85]">
+            <p className="px-3 py-2.5 text-[13px] font-serif italic text-[#465563]">
               {lightboxPhoto.alt}
             </p>
           </div>

@@ -74,21 +74,21 @@ export default function App() {
 
   if (error) {
     return (
-      <main className="min-h-screen flex items-center justify-center p-6 bg-[#F1F6FB] text-[#102438]">
-        <div className="max-w-lg w-full bg-white border border-[#C9D9E8] p-8">
-          <p className="text-[12px] font-medium text-[#8F3A2E] mb-2">
+      <main className="min-h-screen flex items-center justify-center p-6 bg-[#F4F7F8] text-[#173B57]">
+        <div className="max-w-lg w-full bg-white border border-[#DCE4E8] shadow-[0_1px_3px_rgba(23,59,87,0.06)] p-8">
+          <p className="text-[12px] font-medium text-[#9A6324] mb-2">
             Lỗi tải dữ liệu
           </p>
-          <h1 className="font-serif text-[26px] font-semibold mb-3">
+          <h1 className="font-serif text-[26px] font-semibold mb-3 text-[#173B57]">
             Không thể hiển thị chuyên đề
           </h1>
-          <p className="text-[14px] leading-relaxed text-[#334E68] mb-6">
+          <p className="text-[14px] leading-relaxed text-[#465563] mb-6">
             {error}
           </p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="px-4 py-2 text-[14px] font-medium text-white bg-[#0E5A9E] hover:bg-[#0A467D] transition-colors cursor-pointer"
+            className="px-4 py-2 text-[14px] font-medium text-white bg-[#138A83] hover:bg-[#0F726C] transition-colors cursor-pointer"
           >
             Tải lại trang
           </button>
@@ -99,12 +99,12 @@ export default function App() {
 
   if (!dataset) {
     return (
-      <main className="min-h-screen bg-[#F1F6FB] flex items-center justify-center p-6">
+      <main className="min-h-screen bg-[#FFFFFF] flex items-center justify-center p-6">
         <div className="max-w-md w-full text-center space-y-3">
-          <p className="font-serif text-[22px] text-[#102438]">
+          <p className="font-serif text-[22px] text-[#173B57]">
             Hệ thống khám bệnh, chữa bệnh Việt Nam 2026
           </p>
-          <p className="text-[14px] text-[#526C85]">
+          <p className="text-[14px] text-[#465563]">
             Đang tải dữ liệu gốc và ghi chú kiểm chứng…
           </p>
         </div>
@@ -113,7 +113,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F1F6FB] text-[#102438]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#173B57]">
       <Header
         activeSectionId={activeSectionId}
         scrollProgress={scrollProgress}
