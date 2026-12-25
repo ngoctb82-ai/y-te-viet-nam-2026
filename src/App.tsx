@@ -74,8 +74,8 @@ export default function App() {
 
   if (error) {
     return (
-      <main className="min-h-screen flex items-center justify-center p-6 bg-[#F4F7F8] text-[#173B57]">
-        <div className="max-w-lg w-full bg-white border border-[#DCE4E8] shadow-[0_1px_3px_rgba(23,59,87,0.06)] p-8">
+      <main className="min-h-screen flex items-center justify-center p-6 bg-[#E4F4F1] text-[#173B57]">
+        <div className="max-w-lg w-full bg-white border border-[#C6DED9] shadow-[0_1px_3px_rgba(23,59,87,0.06)] p-8">
           <p className="text-[12px] font-medium text-[#9A6324] mb-2">
             Lỗi tải dữ liệu
           </p>
@@ -99,7 +99,7 @@ export default function App() {
 
   if (!dataset) {
     return (
-      <main className="min-h-screen bg-[#FFFFFF] flex items-center justify-center p-6">
+      <main className="min-h-screen bg-[#E4F4F1] flex items-center justify-center p-6">
         <div className="max-w-md w-full text-center space-y-3">
           <p className="font-serif text-[22px] text-[#173B57]">
             Hệ thống khám bệnh, chữa bệnh Việt Nam 2026
@@ -113,7 +113,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#173B57]">
+    <div className="min-h-screen bg-[#E4F4F1] text-[#173B57]">
       <Header
         activeSectionId={activeSectionId}
         scrollProgress={scrollProgress}

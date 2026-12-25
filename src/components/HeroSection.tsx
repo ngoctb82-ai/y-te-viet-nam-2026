@@ -100,7 +100,7 @@ export function HeroSection({ records: _records }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="pt-10 pb-12 md:pt-14 md:pb-16 border-b border-[#DCE4E8] bg-[#FFFFFF]"
+      className="pt-10 pb-12 md:pt-14 md:pb-16 border-b border-[#C6DED9] bg-[#DDF2EE]"
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-8">
         {/* Asymmetric cover: Headline left + Documentary collage right */}
@@ -109,14 +109,14 @@ export function HeroSection({ records: _records }: HeroSectionProps) {
             <h1 className="font-serif text-[34px] sm:text-[42px] xl:text-[50px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#173B57]">
               Hệ thống khám bệnh, chữa bệnh Việt Nam 2026
             </h1>
-            <p className="font-serif italic text-[19px] sm:text-[22px] xl:text-[24px] leading-[1.38] text-[#138A83] mt-4">
+            <p className="font-serif italic text-[19px] sm:text-[22px] xl:text-[24px] leading-[1.38] text-[#0F726C] mt-4">
               Từ mở rộng quy mô đến nâng cao chất lượng phục vụ
             </p>
           </div>
 
           {/* Right: 5-photo documentary collage cluster */}
           <div className="lg:col-span-7">
-            <div className="grid grid-cols-12 gap-2.5 p-2.5 bg-[#F4F7F8] border border-[#DCE4E8] shadow-[0_1px_4px_rgba(23,59,87,0.05)]">
+            <div className="grid grid-cols-12 gap-2.5 p-2.5 bg-white border border-[#C6DED9] shadow-[0_1px_4px_rgba(23,59,87,0.06)]">
               {COVER_PHOTOS.map((photo) => (
                 <button
                   key={photo.src}
@@ -142,7 +142,7 @@ export function HeroSection({ records: _records }: HeroSectionProps) {
         {/* 5-chapter editorial navigation rail (zero duplicated KPI numbers) */}
         <nav
           aria-label="Mục lục khám phá năm phần"
-          className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border border-[#DCE4E8] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#E6ECEF] shadow-[0_1px_3px_rgba(23,59,87,0.04)]"
+          className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border border-[#C6DED9] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#E6ECEF] shadow-[0_1px_3px_rgba(23,59,87,0.05)]"
         >
           {CHAPTER_INDEX.map((item) => (
             <a

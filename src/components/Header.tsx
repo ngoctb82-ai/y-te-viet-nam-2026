@@ -33,7 +33,7 @@ export function Header({ activeSectionId, scrollProgress, onOpenCitations }: Hea
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#DCE4E8]">
+    <header className="sticky top-0 z-40 w-full bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#C6DED9]">
       <div className="max-w-[1240px] mx-auto px-5 md:px-8 h-14 md:h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Brand mark with Activity icon */}
         <a

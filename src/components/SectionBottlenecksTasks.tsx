@@ -69,12 +69,12 @@ export function SectionBottlenecksTasks({
     <section
       id="diem-nghen-2027"
       aria-labelledby="heading-diem-nghen"
-      className="py-16 md:py-24 border-b border-[#DCE4E8] bg-[#F4F7F8] scroll-mt-16"
+      className="py-16 md:py-24 border-b border-[#C6DED9] bg-[#EEF8F6] scroll-mt-16"
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-8">
         <div className="max-w-3xl mb-10 md:mb-12">
           <div className="flex items-center gap-2 text-[12px] text-[#465563] mb-3">
-            <span className="inline-flex items-center justify-center w-6 h-6 bg-[#DDF2EE] text-[#138A83] shrink-0">
+            <span className="inline-flex items-center justify-center w-6 h-6 bg-white border border-[#C6DED9] text-[#138A83] shrink-0">
               <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
             <span className="font-mono text-[#0F726C] font-medium">05</span>
